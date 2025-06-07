@@ -1,19 +1,29 @@
-import React, { Suspense, lazy } from 'react';
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
 
-// Lazy load the ContactSection component
-const ContactSection = lazy(() => import('./ContactSection'));
+// Layout
+import Layout from './components/layout/Layout';
+
+// Pages
+import Home from './pages/Home';
+import About from './pages/About';
+import Programs from './pages/Programs';
+import Gallery from './pages/Gallery';
+import Joinus from './pages//Join us';
+import Donate from './pages/Donate';
 
 function App() {
   return (
-    <div>
-      {/* Other sections like a hero or about section */}
-      <header>Hero Section</header>
-      <main>
-        <Suspense fallback={<div className="text-center py-10 text-neutral-600">Loading...</div>}>
-          <ContactSection />
-        </Suspense>
-      </main>
-    </div>
+    <Routes>
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="about" element={<About />} />
+        <Route path="programs" element={<Programs />} />
+        <Route path="gallery" element={<Gallery />} />
+        <Route path="join-us" element={<Joinus />} />
+        <Route path="donate" element={<Donate />} />
+      </Route>
+    </Routes>
   );
 }
 
