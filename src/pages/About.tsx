@@ -58,7 +58,7 @@ const About = () => {
         'Promoting accessible, quality education via ABC Pre-School and Aarna English High School',
         'Driving rural and tribal development through initiatives in areas like Khopoli',
       ],
-      image: 'Founder image - Copy.webp',
+      image: 'Ngo Images/Founder image - Copy.webp',
     },
     {
       id: 'sunny-saroj',
