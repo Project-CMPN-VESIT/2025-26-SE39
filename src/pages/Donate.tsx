@@ -599,7 +599,7 @@ const Donate = () => {
                     <div className="mt-8 text-center">
                       <h2 className="text-2xl font-semibold mb-4">Payment Confirmation</h2>
                       <img
-                        src="/Ngo Images/Formpay.png"
+                        src="/Ngo Images/Formpay.webp"
                         alt="Payment QR Code"
                         className="w-full max-w-md mx-auto h-auto object-contain rounded-lg shadow-md mb-4"
                       />
@@ -657,17 +657,17 @@ const Donate = () => {
               {
                 title: 'Provides Educational Supplies',
                 description: 'School supplies and learning materials for 5 children for a month',
-                image: 'Ngo Images/Vidyadaan.jpg',
+                image: 'Ngo Images/Vidyadaan.webp',
               },
               {
                 title: 'Provide food',
                 description: 'Provide food to the people who need it the most',
-                image: 'Ngo Images/food distribution.png',
+                image: 'Ngo Images/food distribution.webp',
               },
               {
                 title: 'Empowers Women',
                 description: 'Provide entrepreneurship support for 2 women',
-                image: 'Ngo Images/Women empowerment.jpg',
+                image: 'Ngo Images/Women empowerment.webp',
               }
             ].map((item, index) => (
               <motion.div

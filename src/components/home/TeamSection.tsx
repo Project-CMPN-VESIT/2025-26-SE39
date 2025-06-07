@@ -7,25 +7,25 @@ const TeamSection: React.FC = () => {
     {
       name: 'Shweta Pramod Saroj',
       position: 'Founder',
-      image: 'Ngo Images/Founder image.jpg',
+      image: 'Ngo Images/Founder image.webp',
       
     },
     {
       name: 'Sunny Saroj',
       position: 'Secretary',
-      image: 'Ngo Images/Secretory image.jpg',
+      image: 'Ngo Images/Secretory image.webp',
      
     },
     {
       name: 'Sakshi Chandna',
       position: 'Business Development Manager',
-      image: 'Ngo Images/Business Development Manager home.jpg',
+      image: 'Ngo Images/Business Development Manager home.webp',
      
     },
     {
       name: 'Rajesh Gulshan kwatra',
       position: 'Member position',
-      image: 'Ngo Images/User demo.jpg',
+      image: 'Ngo Images/User demo.webp',
      
     },
   ];

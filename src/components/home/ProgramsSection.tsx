@@ -10,42 +10,42 @@ const ProgramsSection: React.FC = () => {
       icon: <BookOpen className="h-6 w-6 text-primary-500" />,
       title: 'Vidyadaan',
       description: 'Providing access to quality education, school supplies, and learning support for underprivileged children.',
-      image: 'Ngo Images/Vidyadaan.jpg',
+      image: 'Ngo Images/Vidyadaan.webp',
     },
     {
       id: 'Jeevan Daan',
       icon: <Activity className="h-6 w-6 text-primary-500" />,
       title: 'Jeevan Daan',
       description: 'Distributing nutritious meals to the hungry, homeless, and those in crisis.',
-      image: 'Ngo Images/Jeevandaan1.jpg',
+      image: 'Ngo Images/Jeevandaan1.webp',
     },
      {
       id: 'Anndaan',
       icon: <Apple className="h-6 w-6 text-primary-500" />,
       title: 'Anndaan',
       description: 'Saving lives by delivering food and aid to individuals on the verge of starvation or suffering from chronic illness.',
-      image: 'Ngo Images/Annadaan03.jpg',
+      image: 'Ngo Images/Annadaan03.webp',
     },
     {
       id: 'women-empowerment',
       icon: <Handshake className="h-6 w-6 text-primary-500" />,
       title: 'Women Empowerment',
       description: 'Empowering women through financial literacy, and health awareness workshops.',
-      image: 'Ngo Images/Women empowerment.jpg',
+      image: 'Ngo Images/Women empowerment.webp',
     },
     {
       id: 'Swachhta Seva',
       icon: <Recycle className="h-6 w-6 text-primary-500" />,
       title: 'Swachhta Seva',
       description: 'Organizing clean-up drives, hygiene education, and waste awareness for healthier communities.',
-      image: 'Ngo Images/Cleanliness.png',
+      image: 'Ngo Images/Cleanliness.webp',
     },
      {
       id: 'Toy Donation Drive',
       icon: <Puzzle className="h-6 w-6 text-primary-500" />,
       title: 'Toy Donation Drive',
       description: 'We actively conducts toy donation drives as part of its mission to support children and their education.',
-       image: 'Ngo Images/Toy donation.jpg',
+       image: 'Ngo Images/Toy donation.webp',
     }
   ];
 

@@ -62,7 +62,7 @@ const VolunteerSection: React.FC = () => {
             className="relative h-[400px] rounded-lg overflow-hidden"
           >
             <img 
-              src="Ngo Images/Volunter.png"
+              src="Ngo Images/Volunter.webp"
               alt="Volunteers working together"
               className="w-full h-full object-cover"
             />

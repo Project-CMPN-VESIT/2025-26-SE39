@@ -9,7 +9,7 @@ const Hero: React.FC = () => {
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center"
         style={{
-          backgroundImage: 'url("Ngo Images/IMG-20250525-WA0005.jpg")',
+          backgroundImage: 'url("Ngo Images/IMG-20250525-WA0005.webp")',
         }}
       >
         <div className="absolute inset-0 bg-gradient-to-r from-primary-900/80 to-neutral-900/70"></div>

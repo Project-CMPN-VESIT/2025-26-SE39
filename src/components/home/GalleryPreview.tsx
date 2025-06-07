@@ -6,32 +6,32 @@ import { Camera } from 'lucide-react';
 const GalleryPreview: React.FC = () => {
   const galleryImages = [
     {
-      src: 'Ngo Images/Children in classroom.jpg',
+      src: 'Ngo Images/Children in classroom.webp',
       alt: 'Children in a classroom',
       category: 'Education'
     },
     {
-      src: 'Ngo Images/Women empowerment.jpg',
+      src: 'Ngo Images/Women empowerment.webp',
       alt: 'Women in skill development workshop',
       category: 'Women Empowerment'
     },
     {
-      src: 'Ngo Images/IMG-20250526-WA0014.jpg',
+      src: 'Ngo Images/IMG-20250526-WA0014.webp',
       alt: 'Toy distribution',
       category: 'Kids',
     },
     {
-      src: 'Ngo Images/Cleanliness Gallery.png',
+      src: 'Ngo Images/Cleanliness Gallery.webp',
       alt: 'Cleanliness',
       category: 'Environment'
     },
     {
-      src: 'Ngo Images/IMG-20250525-WA0035.jpg',
+      src: 'Ngo Images/IMG-20250525-WA0035.webp',
       alt: 'Outdoor trip',
       category: 'Trip',
     },
     {
-      src: 'Ngo Images/IMG-20250525-WA0003.jpg',
+      src: 'Ngo Images/IMG-20250525-WA0003.webp',
       alt: 'Food distribution',
       category: 'Class',
     }

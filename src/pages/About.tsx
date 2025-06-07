@@ -20,7 +20,7 @@ const About = () => {
     },
     {
       year: '2014',
-      title: 'registering officially',
+      title: 'Registered Officially',
       description: 'Aarna Foundation was established and registered as a non-profit organization', // Update with actual milestone
     },
     {
@@ -58,7 +58,7 @@ const About = () => {
         'Promoting accessible, quality education via ABC Pre-School and Aarna English High School',
         'Driving rural and tribal development through initiatives in areas like Khopoli',
       ],
-      image: 'Ngo Images/Founder image - Copy.jpg',
+      image: 'Ngo Images/Founder image - Copy.webp',
     },
     {
       id: 'sunny-saroj',
@@ -72,7 +72,7 @@ const About = () => {
         'Providing emotional and social support to marginalized individuals',
         'Leading initiatives to create a more inclusive society through Aarna Foundation',
       ],
-      image: 'Ngo Images/Secretory image - copy.jpg',
+      image: 'Ngo Images/Secretory image - copy.webp',
     },
     {
       id: 'sakshi-chandna',
@@ -86,7 +86,7 @@ const About = () => {
         'Supporting the education and emotional well-being of underprivileged children',
         'Promoting dignity and equal opportunities for underprivileged women',
       ],
-      image: 'Ngo Images/Business Development Manager.jpg',
+      image: 'Ngo Images/Business Development Manager.webp',
     },
     {
       id: 'Rajesh Gulshan kwatra',
@@ -98,7 +98,7 @@ const About = () => {
         'addressing poverty-linked issues',
         
       ],
-      image: 'Ngo Images/user-demo.jpg', // Update with actual image path
+      image: 'Ngo Images/user-demo.webp', // Update with actual image path
      
     },
   ];
@@ -153,7 +153,7 @@ const About = () => {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeIn}>
               <img
-                src="Ngo Images/Logo.png"
+                src="Ngo Images/Logo.webp"
                 alt="Aarna Foundation team"
                 className="rounded-lg shadow-md w-full h-auto"
               />

@@ -44,7 +44,7 @@ const Navbar: React.FC = () => {
             <AnimatePresence mode="wait">
               <motion.img
                 key={isScrolled ? 'original-logo' : 'white-logo'}
-                src={isScrolled ? 'Ngo Images/Logo demo.png' : 'Ngo Images/White.png'}
+                src={isScrolled ? 'Ngo Images/Logo demo.webp' : 'Ngo Images/White.webp'}
                 alt="Aarna Foundation Logo"
                 className="h-full w-full object-contain object-position-center"
                 initial={{ opacity: 0 }}
@@ -59,7 +59,7 @@ const Navbar: React.FC = () => {
                 }}
                 onError={(e) => {
                   console.error(`Failed to load logo: ${e.currentTarget.src}`);
-                  e.currentTarget.src = 'Ngo Images/Logo demo.png'; // Fallback to original logo if white logo fails
+                  e.currentTarget.src = 'Ngo Images/Logo demo.webp'; // Fallback to original logo if white logo fails
                 }}
               />
             </AnimatePresence>

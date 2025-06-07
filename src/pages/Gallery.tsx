@@ -14,28 +14,28 @@ const Gallery: React.FC = () => {
   const galleryItems = [
     {
       id: 10,
-      src: 'Ngo Images/Annadaan.jpg',
+      src: 'Ngo Images/Annadaan.webp',
       alt: 'Annadaan Food Distribution',
       categories: ['Programs'],
       mediaType: 'Photo',
     },
     {
       id: 11,
-      src: 'Ngo Images/Jeevan daan.png',
+      src: 'Ngo Images/Jeevan daan.webp',
       alt: 'Jeevan Daan Medical Camp',
       categories: ['Programs'],
       mediaType: 'Photo',
     },
     {
       id: 12,
-      src: 'Ngo Images/Vidyadaan.jpg',
+      src: 'Ngo Images/Vidyadaan.webp',
       alt: 'Vidyadaan Education Program',
       categories: ['Programs', 'Education'],
       mediaType: 'Photo',
     },
     {
       id: 13,
-      src: 'Ngo Images/Founder podcast.png',
+      src: 'Ngo Images/Founder podcast.webp',
       alt: 'Founders Podcast Recording',
       categories: ['Podcast'],
       mediaType: 'Podcast Image',
@@ -49,7 +49,7 @@ const Gallery: React.FC = () => {
     },
     {
       id: 15,
-      src: 'Ngo Images/Trans podcast.png',
+      src: 'Ngo Images/Trans podcast.webp',
       alt: 'Podcast Discussion on Transgender',
       categories: ['Podcast', 'Transgender'],
       mediaType: 'Podcast Image',
@@ -63,63 +63,63 @@ const Gallery: React.FC = () => {
     },
     {
       id: 1,
-      src: 'Ngo Images/Children in classroom.jpg',
+      src: 'Ngo Images/Children in classroom.webp',
       alt: 'Children in a Classroom',
       categories: ['Education', 'Kids'],
       mediaType: 'Photo',
     },
     {
       id: 2,
-      src: 'Ngo Images/School supplies distribution.png',
+      src: 'Ngo Images/School supplies distribution.webp',
       alt: 'School Supplies Distribution',
       categories: ['Education'],
       mediaType: 'Photo',
     },
     {
       id: 3,
-      src: 'Ngo Images/Women empowerment.jpg',
+      src: 'Ngo Images/Women empowerment.webp',
       alt: 'Women Skill Development Workshop',
       categories: ['Women Empowerment'],
       mediaType: 'Photo',
     },
     {
       id: 4,
-      src: 'Ngo Images/IMG-20250526-WA0029.jpg',
+      src: 'Ngo Images/IMG-20250526-WA0029.webp',
       alt: 'Women Group Meeting',
       categories: ['Women Empowerment'],
       mediaType: 'Photo',
     },
     {
       id: 5,
-      src: 'Ngo Images/IMG-20250526-WA0014.jpg',
+      src: 'Ngo Images/IMG-20250526-WA0014.webp',
       alt: 'Toy Distribution',
       categories: ['Kids'],
       mediaType: 'Photo',
     },
     {
       id: 6,
-      src: 'Ngo Images/Cleanliness Gallery.png',
+      src: 'Ngo Images/Cleanliness Gallery.webp',
       alt: 'Cleanliness Drive',
       categories: ['Environment'],
       mediaType: 'Photo',
     },
     {
       id: 7,
-      src: 'Ngo Images/Clean water.png',
+      src: 'Ngo Images/Clean water.webp',
       alt: 'Clean water Project',
       categories: ['Environment'],
       mediaType: 'Photo',
     },
     {
       id: 8,
-      src: 'Ngo Images/clean water 2.png',
+      src: 'Ngo Images/clean water 2.webp',
       alt: 'Clean Water Initiative',
       categories: ['Environment'],
       mediaType: 'Photo',
     },
     {
       id: 9,
-      src: 'Ngo Images/IMG-20250525-WA0035.jpg',
+      src: 'Ngo Images/IMG-20250525-WA0035.webp',
       alt: 'Outdoor Trip With Kids',
       categories: ['Trip', 'Kids'],
       mediaType: 'Photo',
@@ -167,7 +167,7 @@ const Gallery: React.FC = () => {
       {/* Hero Section */}
       <div className="relative pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="absolute inset-0 bg-cover bg-center"
-             style={{backgroundImage: 'url("Ngo Images/Gallary hero.jpg")'}}>
+             style={{backgroundImage: 'url("Ngo Images/Gallary hero.webp")'}}>
           <div className="absolute inset-0 bg-gradient-to-r from-neutral-900/80 to-neutral-900/60"></div>
         </div>
         
