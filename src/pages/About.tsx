@@ -72,7 +72,7 @@ const About = () => {
         'Providing emotional and social support to marginalized individuals',
         'Leading initiatives to create a more inclusive society through Aarna Foundation',
       ],
-      image: 'Ngo Images/Secretory image - copy.webp',
+      image: '/Ngo Images/Secretory image - copy.webp',
     },
     {
       id: 'sakshi-chandna',
