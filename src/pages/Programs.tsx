@@ -15,7 +15,7 @@ const Programs: React.FC = () => {
         'Extending educational support to over 950 children across five slum.',
         'Incorporating sessions that teach life skills.',
       ],
-      image: 'Ngo Images/Vidyadaan.jpg',
+      image: 'Ngo Images/Vidyadaan.webp',
     },
     {
       id: 'Jeevan Daan',
@@ -28,7 +28,7 @@ const Programs: React.FC = () => {
         'Health awareness and education campaigns',
         'Support for critical illness treatments'
       ],
-       image: 'Ngo Images/Jeevandaan2.jpg',
+       image: 'Ngo Images/Jeevandaan2.webp',
     },
     {
       id: 'Anndaan',
@@ -40,7 +40,7 @@ const Programs: React.FC = () => {
         'Encouraging individuals and organizations to participate in food donation',
         'We provide food for underprivileged people',
       ],
-      image: 'Ngo Images/anndan02.jpg',
+      image: 'Ngo Images/anndan02.webp',
     },
     {
       id: 'Women-Empowerment',
@@ -52,7 +52,7 @@ const Programs: React.FC = () => {
         'Providing resources and support to promote womens education',
         'Conducting awareness campaigns and workshops to educate communities',
       ],
-      image: 'Ngo Images/Women empowerment.jpg',
+      image: 'Ngo Images/Women empowerment.webp',
     },
     {
       id: 'Celebrate Events with us',
@@ -62,7 +62,7 @@ const Programs: React.FC = () => {
       activities: [
         'You can celebrate your birthdays, children’s birthday, friend’s birthday, family special occasion and many other important events with our orphanage children in Thane.',
       ],
-      image: 'Ngo Images/Bday1.jpg',
+      image: 'Ngo Images/Bday1.webp',
     },
     {
       id: 'Swachhta Seva',
@@ -73,7 +73,7 @@ const Programs: React.FC = () => {
         'Organizing regular cleanliness campaigns in public spaces, slums, and schools',
         'Implementing systems for proper waste collection, segregation, and disposal',
       ],
-      image: 'Ngo Images/Clean project2.jpeg',
+      image: 'Ngo Images/Clean project2.webp',
     },
     {
       id: 'Toy Donation Drive',
@@ -84,7 +84,7 @@ const Programs: React.FC = () => {
         'We actively encourage donations of toys, clothes, and essential items for children. ',
         'Hosted a distribution event at Aarna English School, spreading cheer during the holidays.',
       ],
-      image: 'Ngo Images/Toy donation.jpg',
+      image: 'Ngo Images/Toy donation.webp',
     },
     {
       id: 'School Bachao',
@@ -97,7 +97,7 @@ const Programs: React.FC = () => {
         'Enhance learning through digital tools.',
         'Provide computer access for student learning.',
       ],
-      image: 'Ngo Images/School bachao.jpg',
+      image: 'Ngo Images/School bachao.webp',
     },
 
   ];
