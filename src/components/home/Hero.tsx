@@ -54,7 +54,7 @@ const Hero: React.FC = () => {
             <picture>
               <source srcSet="IMG-20250525-WA0005.webp" type="image/webp" />
               <img
-                src="/Ngo images/IMG-20250525-WA0005.webp"
+                src="public/Ngo images/IMG-20250525-WA0005.webp"
                 alt="Aarna Foundation Hero Background"
                 className="w-full h-full object-cover"
                 loading="lazy"
