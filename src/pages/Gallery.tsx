@@ -70,7 +70,7 @@ const Gallery: React.FC = () => {
     },
     {
       id: 2,
-      src: 'Ngo Images/School supplies distribution.webp',
+      src: 'Ngo Images/School supplies distribution.png',
       alt: 'School Supplies Distribution',
       categories: ['Education'],
       mediaType: 'Photo',
