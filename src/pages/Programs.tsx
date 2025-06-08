@@ -1,15 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { BookOpen, Activity, Users, Apple, Recycle, Gift, Puzzle, Building2 } from 'lucide-react';
-
-// Preconnect to Netlify for faster image loading
-const PreconnectLinks = () => (
-  <>
-    <link rel="preconnect" href="https://aarnafoundationfinaltestwebsite.netlify.app" />
-    <link rel="dns-prefetch" href="https://aarnafoundationfinaltestwebsite.netlify.app" />
-  </>
-);
 
 const Programs: React.FC = () => {
   const programs = [
@@ -111,96 +103,30 @@ const Programs: React.FC = () => {
 
   ];
 
-  const [isHeroImageVisible, setIsHeroImageVisible] = useState(false);
-  const heroImageRef = useRef(null);
-  const [visibleImages, setVisibleImages] = useState<boolean[]>(Array(programs.length).fill(false));
-  const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  // Intersection Observer for hero background image
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsHeroImageVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (heroImageRef.current) {
-      observer.observe(heroImageRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Intersection Observer for program images
-  useEffect(() => {
-    const observers = programs.map((_, index) => {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setVisibleImages(prev => {
-              const newVisible = [...prev];
-              newVisible[index] = true;
-              return newVisible;
-            });
-            observer.disconnect();
-          }
-        },
-        { threshold: 0.1 }
-      );
-
-      if (imageRefs.current[index]) {
-        observer.observe(imageRefs.current[index]!);
-      }
-
-      return observer;
-    });
-
-    return () => observers.forEach(observer => observer.disconnect());
-  }, []);
-
   const fadeIn = {
-    hidden: { opacity: 0, y: 10 },
+    hidden: { opacity: 0, y: 20 },
     visible: { 
       opacity: 1, 
       y: 0,
-      transition: { duration: 0.5 }
+      transition: { duration: 0.6 }
     }
   };
 
   return (
     <>
-      <PreconnectLinks />
       {/* Hero Section */}
       <div className="relative pt-32 pb-20 md:pt-40 md:pb-28">
-        <div ref={heroImageRef} className="absolute inset-0 z-0">
-          {isHeroImageVisible ? (
-            <picture>
-              <source srcSet="/NgoImages/ProgramHero.webp" type="image/webp" />
-              <img
-                src="/NgoImages/ProgramHero.jpg"
-                alt="Programs Hero Background"
-                className="w-full h-full object-cover"
-                loading="lazy"
-                width="1920"
-                height="1080"
-              />
-            </picture>
-          ) : (
-            <div className="w-full h-full bg-neutral-200" />
-          )}
+        <div className="absolute inset-0 bg-cover bg-center z-0"
+             style={{backgroundImage: 'url("Ngo Images/ProgramHero.jpg")'}}>
           <div className="absolute inset-0 bg-gradient-to-r from-primary-900/90 to-neutral-900/70"></div>
         </div>
         
         <div className="container-custom relative z-10">
           <motion.h1 
             className="text-white mb-6 max-w-2xl"
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.7 }}
           >
             Our Programs
           </motion.h1>
@@ -209,7 +135,7 @@ const Programs: React.FC = () => {
             className="text-xl text-white/90 max-w-2xl"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
           >
           </motion.p>
         </div>
@@ -243,7 +169,7 @@ const Programs: React.FC = () => {
                 }`}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true, margin: "-50px" }}
+                viewport={{ once: true, margin: "-100px" }}
                 variants={fadeIn}
               >
                 <div className={index % 2 === 1 ? 'md:order-2' : ''}>
@@ -271,25 +197,11 @@ const Programs: React.FC = () => {
                 </div>
                 
                 <div className={index % 2 === 1 ? 'md:order-1' : ''}>
-                  <div ref={el => (imageRefs.current[index] = el)}>
-                    {visibleImages[index] ? (
-                      <picture>
-                        <source srcSet={program.image} type="image/webp" />
-                        <img 
-                          src={program.image.replace('.webp', '.jpg')} 
-                          alt={program.title} 
-                          className="w-full h-auto rounded-lg shadow-md"
-                          loading="lazy"
-                          width="600"
-                          height="400"
-                        />
-                      </picture>
-                    ) : (
-                      <div className="w-full h-[400px] bg-neutral-100 flex items-center justify-center text-neutral-600">
-                        Image loading...
-                      </div>
-                    )}
-                  </div>
+                  <img 
+                    src={program.image} 
+                    alt={program.title} 
+                    className="w-full h-auto rounded-lg shadow-md"
+                  />
                 </div>
               </motion.div>
             ))}
