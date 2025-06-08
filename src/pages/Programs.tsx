@@ -57,7 +57,7 @@ const Programs: React.FC = () => {
     {
       id: 'Celebrate Events with us',
       icon: <Gift className="h-10 w-10 text-primary-500" />,
-      title: 'Celebrate Your Birthday',
+      title: 'Celebrate Events with us',
       description: 'At Aarna foundation, a Birthday celebration is one of the ways to keep yourself and others happy by celebrating with orphanage children. We welcome you to celebrate birthday with our kids and leave with them a memorable moments which keep them happy for a long time.',
       activities: [
         'You can celebrate your birthdays, children’s birthday, friend’s birthday, family special occasion and many other important events with our orphanage children in Thane.',
