@@ -599,7 +599,7 @@ const Donate = () => {
                     <div className="mt-8 text-center">
                       <h2 className="text-2xl font-semibold mb-4">Payment Confirmation</h2>
                       <img
-                        src="/Ngo Images/Formpay.webp"
+                        src="/Ngo Images/Donate now.webp"
                         alt="Payment QR Code"
                         className="w-full max-w-md mx-auto h-auto object-contain rounded-lg shadow-md mb-4"
                       />
