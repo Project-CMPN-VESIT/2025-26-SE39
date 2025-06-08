@@ -190,7 +190,7 @@ const Programs: React.FC = () => {
                     ))}
                   </ul>
                   
-                  <a href="/donate" className="btn btn-primary">
+                  <a href="/join-us" className="btn btn-primary">
                     Get Involved
                   </a>
                 </div>
@@ -241,7 +241,7 @@ const Programs: React.FC = () => {
             <a href="/donate" className="btn bg-transparent border-2 border-white text-white hover:bg-white/10 px-8 py-3">
               Make a Donation
             </a>
-            <a href="/join us" className="btn bg-transparent border-2 border-white text-white hover:bg-white/10 px-8 py-3">
+            <a href="/join-us" className="btn bg-transparent border-2 border-white text-white hover:bg-white/10 px-8 py-3">
               Partner With Us
             </a>
           </motion.div>
