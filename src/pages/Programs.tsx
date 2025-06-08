@@ -238,9 +238,9 @@ const Programs: React.FC = () => {
             viewport={{ once: true }}
             variants={fadeIn}
           >
-            <Link to="/donate" className="btn btn-secondary px-8 py-3 text-base">
+            <a href="/join us" className="btn bg-transparent border-2 border-white text-white hover:bg-white/10 px-8 py-3">
               Make a Donation
-            </Link>
+            </a>
             <a href="/join us" className="btn bg-transparent border-2 border-white text-white hover:bg-white/10 px-8 py-3">
               Partner With Us
             </a>
