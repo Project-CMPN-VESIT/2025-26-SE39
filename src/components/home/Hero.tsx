@@ -52,9 +52,9 @@ const Hero: React.FC = () => {
         <div ref={imageRef} className="absolute inset-0 z-0">
           {isImageVisible ? (
             <picture>
-              <source srcSet="NgoImages/IMG-20250525-WA0005.webp" type="image/webp" />
+              <source srcSet="NgoImages/IMG-20250525-WA0005.jpg" type="image/jpg" />
               <img
-                src="/NgoImages/IMG-20250525-WA0005.jpg"
+                src="NgoImages/IMG-20250525-WA0005.jpg"
                 alt="Aarna Foundation Hero Background"
                 className="w-full h-full object-cover"
                 loading="lazy"
