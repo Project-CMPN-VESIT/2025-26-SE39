@@ -28,21 +28,6 @@ const About = () => {
       title: 'Started Jeevan Daan',
       description: 'In 2018 Aarna fondation started a new program called Jeevan Daan, providing essential nutritional support to individuals.', // Update with actual milestone
     },
-    {
-      year: '2020',
-      title: 'Event',
-      description: '.', // Update with actual milestone
-    },
-    {
-      year: '2023',
-      title: 'Event',
-      description: '.', // Update with actual milestone
-    },
-    {
-      year: '2024',
-      title: 'Event',
-      description: '.', // Update with actual milestone
-    },
   ];
 
   const teamMembers = [
