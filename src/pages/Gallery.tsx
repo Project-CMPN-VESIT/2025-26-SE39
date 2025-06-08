@@ -21,7 +21,7 @@ const Gallery: React.FC = () => {
     },
     {
       id: 11,
-      src: 'Ngo Images/Jeevan daan.webp',
+      src: 'Ngo Images/Jeevan daan.png',
       alt: 'Jeevan Daan Medical Camp',
       categories: ['Programs'],
       mediaType: 'Photo',
