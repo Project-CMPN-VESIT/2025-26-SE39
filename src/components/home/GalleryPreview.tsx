@@ -14,7 +14,7 @@ const PreconnectLinks = () => (
 const GalleryPreview: React.FC = () => {
   const galleryImages = [
     {
-      src: 'Ngo Images/Children in classroom.webp',
+      src: 'Ngo Images/Children in classroom.jpg',
       alt: 'Children in a classroom',
       category: 'Education'
     },
@@ -29,17 +29,17 @@ const GalleryPreview: React.FC = () => {
       category: 'Kids',
     },
     {
-      src: 'Ngo Images/Cleanliness Gallery.webp',
+      src: 'Ngo Images/Cleanliness Gallery.png',
       alt: 'Cleanliness',
       category: 'Environment'
     },
     {
-      src: 'Ngo Images/IMG-20250525-WA0035.webp',
+      src: 'Ngo Images/IMG-20250525-WA0035.jpg',
       alt: 'Outdoor trip',
       category: 'Trip',
     },
     {
-      src: 'Ngo Images/IMG-20250525-WA0003.webp',
+      src: 'Ngo Images/IMG-20250525-WA0003.jpg',
       alt: 'Food distribution',
       category: 'Class',
     }
