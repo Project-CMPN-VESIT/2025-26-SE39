@@ -19,12 +19,12 @@ const GalleryPreview: React.FC = () => {
       category: 'Education'
     },
     {
-      src: 'Ngo Images/Women empowerment.webp',
+      src: 'Ngo Images/Women empowerment.jpg',
       alt: 'Women in skill development workshop',
       category: 'Women Empowerment'
     },
     {
-      src: 'Ngo Images/IMG-20250526-WA0014.webp',
+      src: 'Ngo Images/Toy donation.jpg',
       alt: 'Toy distribution',
       category: 'Kids',
     },
