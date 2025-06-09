@@ -73,19 +73,7 @@ const About = () => {
       ],
       image: 'Ngo Images/Business Development Manager.webp',
     },
-    {
-      id: 'Rajesh Gulshan kwatra',
-      icon: <User className="h-10 w-10 text-primary-500" />,
-      title: 'Rajesh Gulshan kwatra - Member Position',
-      description: 'At Aarna Foundation envisions a developed nation by providing education to the next generation and empowering women.',
-      activities: [
-        'Working towards the development and empowerment of socio-economically disadvantaged and vulnerable children and their families',
-        'addressing poverty-linked issues',
-        
-      ],
-      image: 'Ngo Images/user-demo.webp', // Update with actual image path
-     
-    },
+    
   ];
 
   useEffect(() => {
