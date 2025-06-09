@@ -22,12 +22,7 @@ const TeamSection: React.FC = () => {
       image: 'Ngo Images/Business Development Manager home.webp',
      
     },
-    {
-      name: 'Rajesh Gulshan kwatra',
-      position: 'Member position',
-      image: 'Ngo Images/User demo.webp',
-     
-    },
+    
   ];
 
   const fadeInUpVariants = {
