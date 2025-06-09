@@ -98,7 +98,7 @@ const Programs: React.FC = () => {
         'Enhance learning through digital tools.',
         'Provide computer access for student learning.',
       ],
-      image: 'Ngo Images/School bachao.webp',
+      image: 'Ngo Images/School bachao.jpg',
     },
 
   ];
