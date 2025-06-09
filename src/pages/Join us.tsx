@@ -476,10 +476,10 @@ const JoinUs = () => {
                   Please pay Rs.100 form charges on below mentioned number or QR and paste the transaction ID in the field below (click to enlarge):
                 </p>
                 <img
-                  src="/Ngo Images/Formpay.webp"
+                  src="Ngo Images/Formpay.webp"
                   alt="Payment QR"
                   className="w-32 h-32 object-cover rounded-lg cursor-pointer border border-primary-200"
-                  onClick={() => openImageModal("/Ngo Images/Formpay.png")}
+                  onClick={() => openImageModal("Ngo Images/Formpay.webp")}
                 />
               </div>
 
