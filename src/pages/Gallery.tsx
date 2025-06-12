@@ -40,6 +40,12 @@ const Gallery: React.FC = () => {
       categories: ['Podcast'],
       mediaType: 'Podcast Image',
     },
+     {
+      id: 18,
+      src: 'https://www.youtube.com/embed/EVOk80JgX60?si=XLWb-002hCJLxyQR', // Example video (replace with actual video URL)
+      alt: 'Founders Podcast Recording',
+      categories: ['Podcast'],
+      mediaType: 'Image',
     {
       id: 14,
       src: 'https://www.youtube.com/embed/YjwBjuhxuPk?si=jGtQA7FPIy5uYoCv', // Example video (replace with actual video URL)
@@ -53,6 +59,13 @@ const Gallery: React.FC = () => {
       alt: 'Podcast Discussion on Transgender',
       categories: ['Podcast', 'Transgender'],
       mediaType: 'Podcast Image',
+    },
+     {
+      id: 17,
+      src: 'https://www.youtube.com/embed/A-6C2ueDie8?si=shHf4bE-IL_AtfK-', // Example video (replace with actual video URL)
+      alt: 'Podcast Discussion on Transgender',
+      categories: ['Podcast', 'Transgender'],
+      mediaType: 'Video',
     },
     {
       id: 16,
