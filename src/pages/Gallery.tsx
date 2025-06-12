@@ -45,7 +45,7 @@ const Gallery: React.FC = () => {
       src: 'https://www.youtube.com/embed/EVOk80JgX60?si=XLWb-002hCJLxyQR', // Example video (replace with actual video URL)
       alt: 'Founders Podcast Recording',
       categories: ['Podcast'],
-      mediaType: 'Image',
+      mediaType: 'Video',
      },
     {
       id: 14,
