@@ -16,6 +16,7 @@ const Donate = () => {
     lastName: '',
     email: '',
     phone: '',
+    address: '',
     transactionId: '',
   });
   const [emailError, setEmailError] = useState('');
@@ -69,6 +70,7 @@ const Donate = () => {
         ? donationRecord.items.map(item => `${item.quantity} x ${item.itemName}`).join(', ')
         : '',
       phone: donationRecord.phone,
+      address: donationRecord.address || '',
       timestamp: new Date(donationRecord.timestamp).toLocaleString(),
     };
 
@@ -92,15 +94,42 @@ const Donate = () => {
       setPaymentStep(2);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (donationType === 'monthly' && paymentStep === 1) {
+      // Validate personal details for in-kind donations
+      if (!userDetails.firstName.trim()) {
+        alert('Please provide your first name.');
+        return;
+      }
+      if (!userDetails.lastName.trim()) {
+        alert('Please provide your last name.');
+        return;
+      }
+      if (!userDetails.email.trim()) {
+        alert('Please provide your email address.');
+        return;
+      }
+      if (!userDetails.phone.trim()) {
+        alert('Please provide your phone number.');
+        return;
+      }
+      if (!userDetails.address.trim()) {
+        alert('Please provide your address.');
+        return;
+      }
+      
       const hasInvalidItem = inKindItems.some(item => !item.itemName || !item.quantity);
       if (hasInvalidItem) {
         alert('Please fill in all required fields (Item Name and Quantity) for each in-kind donation item.');
         return;
       }
+      
       const donationRecord = {
         type: 'in-kind',
         items: inKindItems,
+        firstName: userDetails.firstName,
+        lastName: userDetails.lastName,
+        email: userDetails.email,
         phone: userDetails.phone,
+        address: userDetails.address,
         timestamp: new Date().toISOString(),
       };
       setTimeout(() => {
@@ -138,6 +167,7 @@ const Donate = () => {
       firstName: userDetails.firstName || 'Anonymous',
       lastName: userDetails.lastName || '',
       email: userDetails.email || 'N/A',
+      address: userDetails.address || '',
       timestamp: new Date().toISOString(),
     };
 
@@ -155,7 +185,7 @@ const Donate = () => {
     setDonationType('one-time');
     setFund('general');
     setInKindItems([{ itemName: '', quantity: '', description: '' }]);
-    setUserDetails({ firstName: '', lastName: '', email: '', phone: '', transactionId: '' });
+    setUserDetails({ firstName: '', lastName: '', email: '', phone: '', address: '', transactionId: '' });
     setIsComplete(false);
     setEmailError('');
   };
@@ -235,6 +265,27 @@ const Donate = () => {
               )}
 
               <div className="bg-white p-6 rounded-lg border border-neutral-200 mb-8">
+                <div className="flex justify-between mb-2">
+                  <span className="text-neutral-600">Donor Name:</span>
+                  <span className="font-semibold">
+                    {userDetails.firstName} {userDetails.lastName}
+                  </span>
+                </div>
+                <div className="flex justify-between mb-2">
+                  <span className="text-neutral-600">Email:</span>
+                  <span className="font-semibold">{userDetails.email}</span>
+                </div>
+                <div className="flex justify-between mb-2">
+                  <span className="text-neutral-600">Phone:</span>
+                  <span className="font-semibold">{userDetails.phone}</span>
+                </div>
+                {userDetails.address && (
+                  <div className="flex justify-between mb-2">
+                    <span className="text-neutral-600">Address:</span>
+                    <span className="font-semibold">{userDetails.address}</span>
+                  </div>
+                )}
+                
                 {donationType === 'one-time' ? (
                   <>
                     <div className="flex justify-between mb-2">
@@ -385,6 +436,89 @@ const Donate = () => {
                               : 'border-neutral-300'
                           }`}
                         />
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Personal Details for In-Kind Donations */}
+                  {donationType === 'monthly' && (
+                    <div className="mb-8">
+                      <h3 className="text-lg font-medium mb-4">Personal Details</h3>
+                      <div className="bg-neutral-white p-6 rounded-lg border border-neutral-200">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div>
+                            <label htmlFor="firstName" className="block text-sm font-medium text-neutral-700 mb-1">
+                              First Name *
+                            </label>
+                            <input
+                              type="text"
+                              id="firstName"
+                              value={userDetails.firstName}
+                              onChange={handleUserDetailsChange}
+                              required
+                              className="w-full px-4 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors"
+                            />
+                          </div>
+                          
+                          <div>
+                            <label htmlFor="lastName" className="block text-sm font-medium text-neutral-700 mb-1">
+                              Last Name *
+                            </label>
+                            <input
+                              type="text"
+                              id="lastName"
+                              value={userDetails.lastName}
+                              onChange={handleUserDetailsChange}
+                              required
+                              className="w-full px-4 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors"
+                            />
+                          </div>
+                        </div>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                          <div>
+                            <label htmlFor="email" className="block text-sm font-medium text-neutral-700 mb-1">
+                              Email Address *
+                            </label>
+                            <input
+                              type="email"
+                              id="email"
+                              value={userDetails.email}
+                              onChange={handleUserDetailsChange}
+                              required
+                              className="w-full px-4 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors"
+                            />
+                          </div>
+                          
+                          <div>
+                            <label htmlFor="phone" className="block text-sm font-medium text-neutral-700 mb-1">
+                              Phone Number *
+                            </label>
+                            <input
+                              type="tel"
+                              id="phone"
+                              value={userDetails.phone}
+                              onChange={handleUserDetailsChange}
+                              required
+                              className="w-full px-4 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors"
+                            />
+                          </div>
+                        </div>
+                        
+                        <div className="mt-4">
+                          <label htmlFor="address" className="block text-sm font-medium text-neutral-700 mb-1">
+                            Address *
+                          </label>
+                          <textarea
+                            id="address"
+                            value={userDetails.address}
+                            onChange={handleUserDetailsChange}
+                            required
+                            rows={3}
+                            className="w-full px-4 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors"
+                            placeholder="Enter your complete address"
+                          />
+                        </div>
                       </div>
                     </div>
                   )}
