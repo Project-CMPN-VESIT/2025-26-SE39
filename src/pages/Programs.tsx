@@ -54,7 +54,7 @@ const Programs: React.FC = () => {
         'Garment construction and alteration',
         'Conducting awareness campaigns and workshops to educate communities',
       ],
-      image: 'Ngo Images/Women empowerment.webp',
+      image: 'Ngo Images/EmpowerHer.jpg',
     },
     {
       id: 'Celebrate Events with us',
