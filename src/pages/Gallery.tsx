@@ -82,6 +82,13 @@ const Gallery: React.FC = () => {
       categories: ['Education', 'Kids'],
       mediaType: 'Photo',
     },
+        {
+      id: 22,
+      src: 'Ngo Images/EmpowerHerworkshop 3.jpg',
+      alt: 'Women Skill Development Workshop',
+      categories: ['Women Empowerment'],
+      mediaType: 'Photo',
+    },
     {
       id: 2,
       src: 'Ngo Images/School supplies distribution.png',
@@ -92,6 +99,20 @@ const Gallery: React.FC = () => {
     {
       id: 3,
       src: 'Ngo Images/Women empowerment.webp',
+      alt: 'Women Skill Development Workshop',
+      categories: ['Women Empowerment'],
+      mediaType: 'Photo',
+    },
+      {
+      id: 19,
+      src: 'Ngo Images/EmpowerHerworkshop 1.jpg',
+      alt: 'Women Skill Development Workshop',
+      categories: ['Women Empowerment'],
+      mediaType: 'Photo',
+    },
+    {
+      id: 23,
+      src: 'Ngo Images/EmpowerHerworkshop 5.jpg',
       alt: 'Women Skill Development Workshop',
       categories: ['Women Empowerment'],
       mediaType: 'Photo',
@@ -125,10 +146,24 @@ const Gallery: React.FC = () => {
       mediaType: 'Photo',
     },
     {
+      id: 20,
+      src: 'Ngo Images/EmpowerHerworkshop 2.jpg',
+      alt: 'Women Skill Development Workshop',
+      categories: ['Women Empowerment'],
+      mediaType: 'Photo',
+    },
+    {
       id: 8,
       src: 'Ngo Images/clean water 2.webp',
       alt: 'Clean Water Initiative',
       categories: ['Environment'],
+      mediaType: 'Photo',
+    },
+        {
+      id: 21,
+      src: 'Ngo Images/EmpowerHerworkshop 4.jpg',
+      alt: 'Women Skill Development Workshop',
+      categories: ['Women Empowerment'],
       mediaType: 'Photo',
     },
     {
