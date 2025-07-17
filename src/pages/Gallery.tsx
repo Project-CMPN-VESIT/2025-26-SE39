@@ -173,6 +173,13 @@ const Gallery: React.FC = () => {
       categories: ['Trip', 'Kids'],
       mediaType: 'Photo',
     },
+    {
+      id: 23,
+      src: 'Ngo Images/sample.jpg',
+      alt: 'Women Skill Development samples',
+      categories: ['Women Empowerment'],
+      mediaType: 'Photo',
+    },
   ];
 
   // Filter items
