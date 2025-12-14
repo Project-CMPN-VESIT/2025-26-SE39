@@ -16,12 +16,12 @@ const TeamSection: React.FC = () => {
       image: 'Ngo Images/Secretory image.webp',
      
     },
-    {
+   /* {
       name: 'Sakshi Chandna',
       position: 'Business Development Manager',
       image: 'Ngo Images/Business Development Manager home.webp',
      
-    },
+    },*/
     
   ];
 
