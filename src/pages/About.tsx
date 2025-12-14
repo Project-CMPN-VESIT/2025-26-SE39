@@ -59,7 +59,7 @@ const About = () => {
       ],
       image: 'Ngo Images/Secretory image - copy.webp',
     },
-    {
+   /* {
       id: 'sakshi-chandna',
       icon: <User className="h-10 w-10 text-primary-500" />,
       title: 'Sakshi Chandna - Business Development Manager',
@@ -72,7 +72,7 @@ const About = () => {
         'Promoting dignity and equal opportunities for underprivileged women',
       ],
       image: 'Ngo Images/Business Development Manager.webp',
-    },
+    },*/
     
   ];
 
