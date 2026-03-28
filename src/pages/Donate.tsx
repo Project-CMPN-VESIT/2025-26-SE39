@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Heart, BookOpen, Activity, Users, Home, CheckCircle, Apple, Plus, Trash2 } from 'lucide-react';
-import emailjs from '@emailjs/browser';
 
 const Donate = () => {
   const [donationAmount, setDonationAmount] = useState('');
@@ -20,11 +19,6 @@ const Donate = () => {
     transactionId: '',
   });
   const [emailError, setEmailError] = useState('');
-
-  // Initialize EmailJS with your Public Key
-  useEffect(() => {
-    emailjs.init('UfiDBZm8iC_BDW_oa'); // Public Key provided
-  }, []);
 
   const handleAmountChange = (amount) => {
     setDonationAmount(amount);
@@ -57,32 +51,28 @@ const Donate = () => {
     }
   };
 
-  const sendConfirmationEmail = (donationRecord) => {
-    const emailParams = {
-      to_email: userDetails.email || 'aarnafoundation001@gmail.com', // Fallback email if user doesn't provide one
-      firstName: userDetails.firstName || 'Donor',
-      donationType: donationRecord.type === 'monetary' ? 'Monetary' : 'In-Kind',
-      isMonetary: donationRecord.type === 'monetary',
-      amount: donationRecord.type === 'monetary' ? donationRecord.amount : '',
-      fund: donationRecord.type === 'monetary' ? donationRecord.fund : '',
-      transactionId: donationRecord.type === 'monetary' ? donationRecord.transactionId : '',
-      items: donationRecord.type === 'in-kind'
-        ? donationRecord.items.map(item => `${item.quantity} x ${item.itemName}`).join(', ')
-        : '',
-      phone: donationRecord.phone,
-      address: donationRecord.address || '',
-      timestamp: new Date(donationRecord.timestamp).toLocaleString(),
-    };
-
-    emailjs.send('service_0d9ya3t', 'template_s3t8hdm', emailParams) // Service ID and Template ID provided
-      .then(() => {
-        console.log('Confirmation email sent successfully!');
-        setEmailError('');
-      })
-      .catch((error) => {
-        console.error('Failed to send confirmation email:', error);
-        setEmailError('Failed to send confirmation email. Please contact support.');
+  const sendConfirmationEmail = async (donationRecord: any) => {
+    try {
+      const API_URL = import.meta.env.VITE_API_URL || '';
+      const response = await fetch(`${API_URL}/api/submit-donation`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(donationRecord)
       });
+      const data = await response.json();
+      if (response.ok && data.success) {
+        console.log('Donation successfully logged and email dispatched.');
+        setEmailError('');
+        setIsComplete(true);
+      } else {
+        throw new Error(data.message || 'Server error');
+      }
+    } catch (error) {
+      console.error('Failed to submit donation:', error);
+      setEmailError('Failed to process donation safely. Please contact support.');
+    }
   };
 
   const handleNextStep = () => {
@@ -115,13 +105,13 @@ const Donate = () => {
         alert('Please provide your address.');
         return;
       }
-      
+
       const hasInvalidItem = inKindItems.some(item => !item.itemName || !item.quantity);
       if (hasInvalidItem) {
         alert('Please fill in all required fields (Item Name and Quantity) for each in-kind donation item.');
         return;
       }
-      
+
       const donationRecord = {
         type: 'in-kind',
         items: inKindItems,
@@ -132,11 +122,8 @@ const Donate = () => {
         address: userDetails.address,
         timestamp: new Date().toISOString(),
       };
-      setTimeout(() => {
-        sendConfirmationEmail(donationRecord);
-        setIsComplete(true);
-        console.log('Submitting in-kind donation:', donationRecord);
-      }, 1000);
+      console.log('Submitting in-kind donation to server...');
+      sendConfirmationEmail(donationRecord);
     }
   };
 
@@ -157,7 +144,6 @@ const Donate = () => {
       return;
     }
 
-    // Create donation record
     const donationRecord = {
       type: 'monetary',
       amount: amount,
@@ -171,11 +157,8 @@ const Donate = () => {
       timestamp: new Date().toISOString(),
     };
 
-    setTimeout(() => {
-      sendConfirmationEmail(donationRecord);
-      setIsComplete(true);
-      console.log('Donation confirmed:', donationRecord);
-    }, 1000);
+    console.log('Sending donation securely to server...');
+    sendConfirmationEmail(donationRecord);
   };
 
   const handleReset = () => {
@@ -213,9 +196,9 @@ const Donate = () => {
       {/* Hero Section */}
       <div className="relative pt-32 pb-20 md:pt-40 md:pb-28">
         <div className="absolute inset-0 bg-gradient-to-r from-secondary-500 to-secondary-700 z-0"></div>
-        
+
         <div className="container-custom relative z-10 text-center">
-          <motion.h1 
+          <motion.h1
             className="text-white mb-6"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -223,15 +206,15 @@ const Donate = () => {
           >
             {isComplete ? 'Thank You!' : 'Make a Donation'}
           </motion.h1>
-          
-          <motion.p 
+
+          <motion.p
             className="text-xl text-white/90 max-w-2xl mx-auto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
-            {isComplete 
-              ? 'Your generosity makes our work possible.' 
+            {isComplete
+              ? 'Your generosity makes our work possible.'
               : 'Your contribution helps us create lasting change in communities across India.'
             }
           </motion.p>
@@ -253,13 +236,13 @@ const Donate = () => {
                   <CheckCircle className="h-10 w-10 text-green-600" />
                 </div>
               </div>
-              
+
               <h2 className="text-2xl font-semibold mb-4">Thank You for Your Donation!</h2>
               <p className="text-neutral-700 mb-6">
                 Your generosity will help us continue our work in creating sustainable change in communities across India.
                 {donationType === 'one-time' && userDetails.email ? ' A receipt has been sent to your email address.' : ''}
               </p>
-              
+
               {emailError && (
                 <p className="text-red-600 mb-4">{emailError}</p>
               )}
@@ -285,7 +268,7 @@ const Donate = () => {
                     <span className="font-semibold">{userDetails.address}</span>
                   </div>
                 )}
-                
+
                 {donationType === 'one-time' ? (
                   <>
                     <div className="flex justify-between mb-2">
@@ -328,9 +311,9 @@ const Donate = () => {
                   </>
                 )}
               </div>
-              
+
               <div className="flex flex-wrap justify-center gap-4">
-                <button 
+                <button
                   onClick={handleReset}
                   className="btn btn-primary px-8"
                 >
@@ -355,14 +338,14 @@ const Donate = () => {
                     </span>
                   </div>
                   <div className="h-2 bg-neutral-200 rounded-full">
-                    <div 
-                      className="h-full bg-primary-500 rounded-full transition-all duration-300" 
+                    <div
+                      className="h-full bg-primary-500 rounded-full transition-all duration-300"
                       style={{ width: `${(paymentStep / 2) * 100}%` }}
                     />
                   </div>
                 </div>
               )}
-              
+
               {/* Step 1: Donation Details */}
               {paymentStep === 1 && (
                 <motion.div
@@ -371,29 +354,27 @@ const Donate = () => {
                   variants={fadeIn}
                 >
                   <h2 className="text-2xl font-semibold mb-8 text-center">Choose Your Donation</h2>
-                  
+
                   {/* Donation Type */}
                   <div className="mb-8">
                     <h3 className="text-lg font-medium mb-4">Donation Type</h3>
                     <div className="grid grid-cols-2 gap-3">
                       <button
                         type="button"
-                        className={`p-4 rounded-lg border text-center transition-colors ${
-                          donationType === 'one-time'
+                        className={`p-4 rounded-lg border text-center transition-colors ${donationType === 'one-time'
                             ? 'bg-primary-50 border-primary-500 text-primary-600'
                             : 'border-neutral-300 hover:border-primary-300 hover:bg-primary-50'
-                        }`}
+                          }`}
                         onClick={() => setDonationType('one-time')}
                       >
                         Monetary Donation
                       </button>
                       <button
                         type="button"
-                        className={`p-4 rounded-lg border text-center transition-colors ${
-                          donationType === 'monthly'
+                        className={`p-4 rounded-lg border text-center transition-colors ${donationType === 'monthly'
                             ? 'bg-primary-50 border-primary-500 text-primary-600'
                             : 'border-neutral-300 hover:border-primary-300 hover:bg-primary-50'
-                        }`}
+                          }`}
                         onClick={() => setDonationType('monthly')}
                       >
                         In-Kind Donation
@@ -410,11 +391,10 @@ const Donate = () => {
                           <button
                             key={amount}
                             type="button"
-                            className={`p-4 rounded-lg border text-center transition-colors ${
-                              donationAmount === amount
+                            className={`p-4 rounded-lg border text-center transition-colors ${donationAmount === amount
                                 ? 'bg-primary-50 border-primary-500 text-primary-600'
                                 : 'border-neutral-300 hover:border-primary-300 hover:bg-primary-50'
-                            }`}
+                              }`}
                             onClick={() => handleAmountChange(amount)}
                           >
                             ₹{amount}
@@ -430,11 +410,10 @@ const Donate = () => {
                           placeholder="Enter custom amount"
                           value={customAmount}
                           onChange={handleCustomAmountChange}
-                          className={`w-full pl-8 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors ${
-                            donationAmount === 'custom'
+                          className={`w-full pl-8 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors ${donationAmount === 'custom'
                               ? 'border-primary-500 bg-primary-50'
                               : 'border-neutral-300'
-                          }`}
+                            }`}
                         />
                       </div>
                     </div>
@@ -459,7 +438,7 @@ const Donate = () => {
                               className="w-full px-4 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors"
                             />
                           </div>
-                          
+
                           <div>
                             <label htmlFor="lastName" className="block text-sm font-medium text-neutral-700 mb-1">
                               Last Name *
@@ -474,7 +453,7 @@ const Donate = () => {
                             />
                           </div>
                         </div>
-                        
+
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                           <div>
                             <label htmlFor="email" className="block text-sm font-medium text-neutral-700 mb-1">
@@ -489,7 +468,7 @@ const Donate = () => {
                               className="w-full px-4 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors"
                             />
                           </div>
-                          
+
                           <div>
                             <label htmlFor="phone" className="block text-sm font-medium text-neutral-700 mb-1">
                               Phone Number *
@@ -504,7 +483,7 @@ const Donate = () => {
                             />
                           </div>
                         </div>
-                        
+
                         <div className="mt-4">
                           <label htmlFor="address" className="block text-sm font-medium text-neutral-700 mb-1">
                             Address *
@@ -594,7 +573,7 @@ const Donate = () => {
                       </button>
                     </div>
                   )}
-                  
+
                   {/* Donation Fund (only for monetary donations) */}
                   {donationType === 'one-time' && (
                     <div className="mb-8">
@@ -604,11 +583,10 @@ const Donate = () => {
                           <button
                             key={option.id}
                             type="button"
-                            className={`p-4 rounded-lg border flex items-start transition-colors ${
-                              fund === option.id
+                            className={`p-4 rounded-lg border flex items-start transition-colors ${fund === option.id
                                 ? 'bg-primary-50 border-primary-500 text-primary-600'
                                 : 'border-neutral-300 hover:border-primary-300 hover:bg-primary-50'
-                            }`}
+                              }`}
                             onClick={() => setFund(option.id)}
                           >
                             <span className={`mr-3 ${fund === option.id ? 'text-primary-500' : 'text-neutral-500'}`}>
@@ -623,7 +601,7 @@ const Donate = () => {
                       </div>
                     </div>
                   )}
-                  
+
                   <div className="text-center">
                     <button
                       type="button"
@@ -636,7 +614,7 @@ const Donate = () => {
                   </div>
                 </motion.div>
               )}
-              
+
               {/* Step 2: Payment Information (only for monetary donations) */}
               {paymentStep === 2 && donationType === 'one-time' && (
                 <motion.div
@@ -655,21 +633,21 @@ const Donate = () => {
                       </svg>
                       Back
                     </button>
-                    
+
                     <div className="bg-primary-50 px-4 py-2 rounded-lg text-primary-700 text-sm font-medium">
                       {donationType === 'monthly' ? 'Monthly' : 'One-time'} donation of ₹
                       {donationAmount === 'custom' ? customAmount : donationAmount}
                     </div>
                   </div>
-                  
+
                   <h2 className="text-2xl font-semibold mb-8 text-center">Payment Information</h2>
-                  
+
                   <div className="bg-white p-6 rounded-lg border border-neutral-200 mb-8">
                     {/* Payment Form */}
                     <form className="space-y-4">
                       <div className="mb-4">
                         <h3 className="text-lg font-medium mb-4">Personal Details</h3>
-                        
+
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div>
                             <label htmlFor="firstName" className="block text-sm font-medium text-neutral-700 mb-1">
@@ -683,7 +661,7 @@ const Donate = () => {
                               className="w-full px-4 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors"
                             />
                           </div>
-                          
+
                           <div>
                             <label htmlFor="lastName" className="block text-sm font-medium text-neutral-700 mb-1">
                               Last Name
@@ -697,7 +675,7 @@ const Donate = () => {
                             />
                           </div>
                         </div>
-                        
+
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                           <div>
                             <label htmlFor="email" className="block text-sm font-medium text-neutral-700 mb-1">
@@ -711,7 +689,7 @@ const Donate = () => {
                               className="w-full px-4 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors"
                             />
                           </div>
-                          
+
                           <div>
                             <label htmlFor="phone" className="block text-sm font-medium text-neutral-700 mb-1">
                               Phone Number *
@@ -753,7 +731,7 @@ const Donate = () => {
                       </div>
                     </div>
                   </div>
-                  
+
                   <div className="text-center">
                     <button
                       type="button"
@@ -812,13 +790,13 @@ const Donate = () => {
                 viewport={{ once: true, margin: "-100px" }}
                 variants={fadeIn}
               >
-                <img 
-                  src={item.image} 
-                  alt={item.title} 
+                <img
+                  src={item.image}
+                  alt={item.title}
                   className="w-full h-48 object-cover"
                 />
                 <div className="p-6">
-                  <div className="text-xl font-bold text-secondary-500 mb-2">{}</div>
+                  <div className="text-xl font-bold text-secondary-500 mb-2">{ }</div>
                   <h3 className="text-lg font-medium mb-2">{item.title}</h3>
                   <p className="text-neutral-600">{item.description}</p>
                 </div>

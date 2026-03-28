@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { UserPlus, Calendar, MapPin, Phone, User, Home, Book, X } from 'lucide-react';
-import emailjs from '@emailjs/browser';
+import { indianColleges } from '../utils/indianColleges';
 
 const JoinUs = () => {
   const [formType, setFormType] = useState('intern');
@@ -22,7 +22,26 @@ const JoinUs = () => {
   });
   const [errors, setErrors] = useState({});
   const [selectedImage, setSelectedImage] = useState('');
-  const [submissionStatus, setSubmissionStatus] = useState(null);
+  const [submissionStatus, setSubmissionStatus] = useState<string | null>(null);
+  const [showCollegeDropdown, setShowCollegeDropdown] = useState(false);
+  const [isOtherCollege, setIsOtherCollege] = useState(false);
+
+  const filteredColleges = indianColleges.filter((college) =>
+    college.toLowerCase().includes(formData.collegeName.toLowerCase())
+  );
+
+  const sortedColleges = [...filteredColleges].sort((a, b) => {
+    const aLower = a.toLowerCase();
+    const bLower = b.toLowerCase();
+    const query = formData.collegeName.toLowerCase();
+    
+    // Sort items that start with query higher
+    const aStarts = aLower.startsWith(query) ? -1 : 1;
+    const bStarts = bLower.startsWith(query) ? -1 : 1;
+    
+    if (aStarts !== bStarts) return aStarts - bStarts;
+    return aLower.localeCompare(bLower); // alphabetical fallback
+  });
 
   const fadeIn = {
     hidden: { opacity: 0, y: 20 },
@@ -45,6 +64,7 @@ const JoinUs = () => {
       preferredActivity: type === 'intern' ? '' : formData.preferredActivity,
     });
     setErrors({});
+    setIsOtherCollege(false);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -57,27 +77,24 @@ const JoinUs = () => {
 
   const validateForm = () => {
     const newErrors: { [key: string]: string } = {};
-    const dateFormatRegex = /^\d{2}-\d{2}-\d{4}$/;
-    const aadharRegex = /^\d{12}$/;
-    const contactRegex = /^\d{10}$/;
+    const aadharClean = formData.aadharNumber.replace(/\s+/g, '');
+    const contactClean = formData.contactNumber.replace(/\D/g, '');
 
     if (!formData.name) newErrors.name = 'Name is required';
     if (!formData.contactNumber) {
       newErrors.contactNumber = 'Contact number is required';
-    } else if (!contactRegex.test(formData.contactNumber)) {
-      newErrors.contactNumber = 'Contact number must be 10 digits';
+    } else if (contactClean.length !== 10) {
+      newErrors.contactNumber = 'Contact number must be exactly 10 digits';
     }
     if (!formData.dateOfBirth) {
       newErrors.dateOfBirth = 'Date of birth is required';
-    } else if (!dateFormatRegex.test(formData.dateOfBirth)) {
-      newErrors.dateOfBirth = 'Date of birth must be in dd-mm-yyyy format';
     }
     if (!formData.gender) newErrors.gender = 'Gender is required';
     if (!formData.residentialAddress) newErrors.residentialAddress = 'Residential address is required';
     if (!formData.aadharNumber) {
       newErrors.aadharNumber = 'Aadhar number is required';
-    } else if (!aadharRegex.test(formData.aadharNumber)) {
-      newErrors.aadharNumber = 'Aadhar number must be 12 digits';
+    } else if (!/^\d{12}$/.test(aadharClean)) {
+      newErrors.aadharNumber = 'Aadhar number must be exactly 12 digits';
     }
     if (!formData.TransactionID) newErrors.TransactionID = 'Transaction ID is required';
 
@@ -87,13 +104,9 @@ const JoinUs = () => {
       if (!formData.presentEducation) newErrors.presentEducation = 'Present education is required';
       if (!formData.startDate) {
         newErrors.startDate = 'Start date is required';
-      } else if (!dateFormatRegex.test(formData.startDate)) {
-        newErrors.startDate = 'Start date must be in dd-mm-yyyy format';
       }
       if (!formData.endDate) {
         newErrors.endDate = 'End date is required';
-      } else if (!dateFormatRegex.test(formData.endDate)) {
-        newErrors.endDate = 'End date must be in dd-mm-yyyy format';
       }
     }
 
@@ -110,55 +123,51 @@ const JoinUs = () => {
     if (validateForm()) {
       console.log('Submitting form data:', { ...formData, formType });
       try {
-        const templateParams = {
+        setSubmissionStatus('loading');
+        
+        const payload = {
           formType: formType === 'intern' ? 'Internship' : 'Volunteer',
-          name: formData.name || 'N/A',
-          contactNumber: formData.contactNumber || 'N/A',
-          dateOfBirth: formData.dateOfBirth || 'N/A',
-          gender: formData.gender || 'N/A',
-          residentialAddress: formData.residentialAddress || 'N/A',
-          aadharNumber: formData.aadharNumber || 'N/A',
-          TransactionID: formData.TransactionID || 'N/A',
-          collegeName: formData.collegeName || 'N/A',
-          collegeAddress: formData.collegeAddress || 'N/A',
-          presentEducation: formData.presentEducation || 'N/A',
-          startDate: formData.startDate || 'N/A',
-          endDate: formData.endDate || 'N/A',
-          preferredActivity: formData.preferredActivity || 'N/A',
-          isIntern: formType === 'intern',
+          ...formData,
         };
 
-        console.log('Template Params:', templateParams); // Added for debugging
-
-        const response = await emailjs.send(
-          'service_0d9ya3t',
-          'template_123456',
-          templateParams,
-          'UfiDBZm8iC_BDW_oa'
-        );
-
-        console.log('EmailJS response:', response);
-        setSubmissionStatus('success');
-        alert(`${formType === 'intern' ? 'Internship' : 'Volunteer'} application submitted successfully!`);
-        setFormData({
-          name: '',
-          collegeName: '',
-          collegeAddress: '',
-          contactNumber: '',
-          dateOfBirth: '',
-          gender: '',
-          residentialAddress: '',
-          presentEducation: '',
-          startDate: '',
-          endDate: '',
-          aadharNumber: '',
-          preferredActivity: '',
-          TransactionID: '',
+        const API_URL = import.meta.env.VITE_API_URL || '';
+        const response = await fetch(`${API_URL}/api/submit-form`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload)
         });
-      } catch (error) {
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          console.log('Backend response:', data);
+          
+          setSubmissionStatus('success');
+          alert(`${formType === 'intern' ? 'Internship' : 'Volunteer'} application submitted successfully!`);
+          setFormData({
+            name: '',
+            collegeName: '',
+            collegeAddress: '',
+            contactNumber: '',
+            dateOfBirth: '',
+            gender: '',
+            residentialAddress: '',
+            presentEducation: '',
+            startDate: '',
+            endDate: '',
+            aadharNumber: '',
+            preferredActivity: '',
+            TransactionID: '',
+          });
+        } else {
+          throw new Error(data.message || 'Server returned an error');
+        }
+      } catch (error: any) {
         console.error('Submission error:', error);
         setSubmissionStatus('error');
-        alert(`Failed to submit application: ${error.text || 'Unknown error'}`);
+        alert(`Failed to submit application: ${error.message || 'Unknown error'}`);
       }
     } else {
       console.log('Validation errors:', errors);
@@ -285,15 +294,21 @@ const JoinUs = () => {
               <div className="mb-4">
                 <label className="flex items-center text-neutral-700 mb-2">
                   <Calendar className="h-5 w-5 mr-2 text-primary-500" />
-                  Date of Birth (dd-mm-yyyy)
+                  Date of Birth
                 </label>
                 <input
-                  type="text"
+                  type="date"
                   name="dateOfBirth"
                   value={formData.dateOfBirth}
                   onChange={handleChange}
-                  className="w-full p-3 border border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
-                  placeholder="dd-mm-yyyy"
+                  onClick={(e) => {
+                    try {
+                      if ('showPicker' in HTMLInputElement.prototype) {
+                        e.currentTarget.showPicker();
+                      }
+                    } catch (err) {}
+                  }}
+                  className="w-full p-3 border border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 cursor-pointer"
                 />
                 {errors.dateOfBirth && (
                   <p className="text-red-500 text-sm mt-1">{errors.dateOfBirth}</p>
@@ -338,19 +353,87 @@ const JoinUs = () => {
 
               {formType === 'intern' && (
                 <>
-                  <div className="mb-4">
+                  <div className="mb-4 relative">
                     <label className="flex items-center text-neutral-700 mb-2">
                       <Book className="h-5 w-5 mr-2 text-primary-500" />
                       Name of College
                     </label>
-                    <input
-                      type="text"
-                      name="collegeName"
-                      value={formData.collegeName}
-                      onChange={handleChange}
-                      className="w-full p-3 border border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
-                      placeholder="Enter your college name"
-                    />
+                    {isOtherCollege ? (
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          name="collegeName"
+                          value={formData.collegeName}
+                          onChange={handleChange}
+                          className="flex-1 p-3 border border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                          placeholder="Enter your college name manually"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsOtherCollege(false);
+                            setFormData({ ...formData, collegeName: '' });
+                          }}
+                          className="px-4 py-2 bg-neutral-200 hover:bg-neutral-300 transition-colors rounded-lg text-neutral-700"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="relative">
+                        <input
+                          type="text"
+                          name="collegeName"
+                          value={formData.collegeName}
+                          onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                            handleChange(e);
+                            setShowCollegeDropdown(true);
+                          }}
+                          onFocus={() => setShowCollegeDropdown(true)}
+                          onBlur={() => setTimeout(() => setShowCollegeDropdown(false), 200)}
+                          className="w-full p-3 border border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                          placeholder="Type to search your college..."
+                          autoComplete="off"
+                        />
+                        {showCollegeDropdown && (
+                          <ul className="absolute z-20 w-full mt-1 bg-white border border-primary-200 rounded-lg shadow-lg max-h-60 overflow-y-auto">
+                            {sortedColleges.map((college, idx) => (
+                              <li
+                                key={idx}
+                                className="p-3 hover:bg-primary-50 cursor-pointer text-neutral-700 transition-colors"
+                                onMouseDown={() => {
+                                  setFormData({ ...formData, collegeName: college });
+                                  setShowCollegeDropdown(false);
+                                }}
+                              >
+                                {college}
+                              </li>
+                            ))}
+                            {sortedColleges.length === 0 && formData.collegeName !== '' && (
+                              <li
+                                className="p-3 hover:bg-primary-50 cursor-pointer text-primary-600 font-semibold transition-colors"
+                                onMouseDown={() => {
+                                  setIsOtherCollege(true);
+                                  setShowCollegeDropdown(false);
+                                }}
+                              >
+                                College not found? Click to enter "Other"
+                              </li>
+                            )}
+                            <li
+                              className="p-3 hover:bg-primary-50 cursor-pointer text-primary-600 font-semibold border-t transition-colors"
+                              onMouseDown={() => {
+                                setIsOtherCollege(true);
+                                setFormData({ ...formData, collegeName: '' });
+                                setShowCollegeDropdown(false);
+                              }}
+                            >
+                              Other (Enter manually)
+                            </li>
+                          </ul>
+                        )}
+                      </div>
+                    )}
                     {errors.collegeName && (
                       <p className="text-red-500 text-sm mt-1">{errors.collegeName}</p>
                     )}
@@ -395,15 +478,21 @@ const JoinUs = () => {
                   <div className="mb-4">
                     <label className="flex items-center text-neutral-700 mb-2">
                       <Calendar className="h-5 w-5 mr-2 text-primary-500" />
-                      Starting Date of Internship (dd-mm-yyyy)
+                      Starting Date of Internship
                     </label>
                     <input
-                      type="text"
+                      type="date"
                       name="startDate"
                       value={formData.startDate}
                       onChange={handleChange}
-                      className="w-full p-3 border border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
-                      placeholder="dd-mm-yyyy"
+                      onClick={(e) => {
+                        try {
+                          if ('showPicker' in HTMLInputElement.prototype) {
+                            e.currentTarget.showPicker();
+                          }
+                        } catch (err) {}
+                      }}
+                      className="w-full p-3 border border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 cursor-pointer"
                     />
                     {errors.startDate && (
                       <p className="text-red-500 text-sm mt-1">{errors.startDate}</p>
@@ -413,15 +502,21 @@ const JoinUs = () => {
                   <div className="mb-4">
                     <label className="flex items-center text-neutral-700 mb-2">
                       <Calendar className="h-5 w-5 mr-2 text-primary-500" />
-                      Ending Date of Internship (dd-mm-yyyy)
+                      Ending Date of Internship
                     </label>
                     <input
-                      type="text"
+                      type="date"
                       name="endDate"
                       value={formData.endDate}
                       onChange={handleChange}
-                      className="w-full p-3 border border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
-                      placeholder="dd-mm-yyyy"
+                      onClick={(e) => {
+                        try {
+                          if ('showPicker' in HTMLInputElement.prototype) {
+                            e.currentTarget.showPicker();
+                          }
+                        } catch (err) {}
+                      }}
+                      className="w-full p-3 border border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 cursor-pointer"
                     />
                     {errors.endDate && (
                       <p className="text-red-500 text-sm mt-1">{errors.endDate}</p>
@@ -510,10 +605,13 @@ const JoinUs = () => {
 
               <button
                 type="submit"
-                className="mt-8 w-full bg-primary-500 text-white py-3 rounded-lg hover:bg-primary-600 transition-colors flex items-center justify-center"
+                disabled={submissionStatus === 'loading'}
+                className={`mt-8 w-full ${
+                  submissionStatus === 'loading' ? 'bg-primary-300 cursor-not-allowed' : 'bg-primary-500 hover:bg-primary-600'
+                } text-white py-3 rounded-lg transition-colors flex items-center justify-center`}
               >
                 <UserPlus className="h-5 w-5 mr-2" />
-                Submit Application
+                {submissionStatus === 'loading' ? 'Submitting Application...' : 'Submit Application'}
               </button>
             </motion.form>
           </motion.div>

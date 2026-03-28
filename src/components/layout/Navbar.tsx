@@ -40,7 +40,7 @@ const Navbar: React.FC = () => {
     >
       <div className="container-custom flex items-center justify-between">
         <NavLink to="/" className="flex items-center">
-          <div className="h-40 w-150 flex items-center justify-center">
+          <div className="h-24 md:h-32 w-auto flex items-center justify-center">
             <AnimatePresence mode="wait">
               <motion.img
                 key={isScrolled ? 'original-logo' : 'white-logo'}
