@@ -76,7 +76,7 @@ app.post('/api/submit-form', async (req, res) => {
     // Instantly Dispatch Email Notification
     const mailOptions = {
       from: process.env.EMAIL_USER,
-      to: process.env.NOTIFICATION_EMAIL || 'birbhatia04@gmail.com', // Sends the notification directly to the specified email
+      to: process.env.NOTIFICATION_EMAIL || 'aarnafoundation01@gmail.com', // Sends the notification directly to the specified email
       subject: `New ${formData.formType === 'intern' ? 'Internship' : 'Volunteer'} Application: ${formData.name}`,
       html: `
         <div style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
@@ -154,7 +154,7 @@ app.post('/api/submit-donation', async (req, res) => {
 
     const mailOptions = {
       from: process.env.EMAIL_USER,
-      to: process.env.NOTIFICATION_EMAIL || 'birbhatia04@gmail.com',
+      to: process.env.NOTIFICATION_EMAIL || 'aarnafoundation01@gmail.com',
       subject: `New ${donationData.type === 'monetary' ? 'Monetary' : 'In-Kind'} Donation Received`,
       html: `
         <div style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
