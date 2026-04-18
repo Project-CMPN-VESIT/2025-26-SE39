@@ -42,12 +42,7 @@ const Hero: React.FC = () => {
             transition={{ duration: 0.7, delay: 0.4 }}
             className="flex flex-col sm:flex-row gap-4"
           >
-            <Link 
-              to="/donate" 
-              className="btn btn-primary text-base px-8 py-3"
-            >
-              Donate Now
-            </Link>
+
             <Link 
               to="/programs" 
               className="btn bg-white text-primary-600 hover:bg-neutral-100 text-base px-8 py-3"
