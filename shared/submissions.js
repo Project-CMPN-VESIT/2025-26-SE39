@@ -4,11 +4,32 @@ import nodemailer from 'nodemailer';
 
 const DEFAULT_SPREADSHEET_ID = '1tSMV1Q_rjLj4uj3hcjD8SnYppEtDoSX6Kl39B4i554M';
 const DEFAULT_NOTIFICATION_EMAIL = 'aarnafoundation01@gmail.com';
+const UPI_TRANSACTION_ID_REGEX = /^\d{12}$/;
 
 function createConfigurationError(message) {
   const error = new Error(message);
   error.statusCode = 500;
   return error;
+}
+
+function createValidationError(message) {
+  const error = new Error(message);
+  error.statusCode = 400;
+  return error;
+}
+
+function normalizeTransactionId(value) {
+  return String(value || '').trim();
+}
+
+function validateUpiTransactionId(value) {
+  const transactionId = normalizeTransactionId(value);
+
+  if (!UPI_TRANSACTION_ID_REGEX.test(transactionId)) {
+    throw createValidationError('Please enter a valid 12-digit UPI Transaction ID.');
+  }
+
+  return transactionId;
 }
 
 function getRequiredEnv(name) {
@@ -184,6 +205,8 @@ export function getHealthStatus() {
 }
 
 export async function submitFormSubmission(formData) {
+  formData.TransactionID = validateUpiTransactionId(formData.TransactionID);
+
   const doc = getSpreadsheetClient();
   await doc.loadInfo();
 
@@ -212,6 +235,10 @@ export async function submitFormSubmission(formData) {
 }
 
 export async function submitDonationSubmission(donationData) {
+  if (donationData.type === 'monetary') {
+    donationData.transactionId = validateUpiTransactionId(donationData.transactionId);
+  }
+
   const doc = getSpreadsheetClient();
   await doc.loadInfo();
 

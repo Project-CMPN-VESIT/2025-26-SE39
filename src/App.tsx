@@ -11,6 +11,7 @@ import Programs from './pages/Programs';
 import Gallery from './pages/Gallery';
 import Joinus from './pages//Join us';
 import Donate from './pages/Donate';
+import FreeAmbulanceSeva from './pages/FreeAmbulanceSeva';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
         <Route path="gallery" element={<Gallery />} />
         <Route path="join-us" element={<Joinus />} />
         <Route path="donate" element={<Donate />} />
+        <Route path="free-ambulance-seva" element={<FreeAmbulanceSeva />} />
       </Route>
     </Routes>
   );

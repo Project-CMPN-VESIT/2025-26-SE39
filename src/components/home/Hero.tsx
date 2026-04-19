@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { Plus } from 'lucide-react';
 
 const Hero: React.FC = () => {
   return (
@@ -48,6 +49,13 @@ const Hero: React.FC = () => {
               className="btn bg-white text-primary-600 hover:bg-neutral-100 text-base px-8 py-3"
             >
               Our Programs
+            </Link>
+            <Link
+              to="/free-ambulance-seva"
+              className="btn bg-white text-red-700 hover:bg-red-50 text-base px-8 py-3 inline-flex items-center"
+            >
+              <Plus className="mr-2 h-5 w-5 text-red-600" />
+              Free Ambulance Seva
             </Link>
           </motion.div>
         </div>

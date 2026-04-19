@@ -26,7 +26,7 @@ app.post('/api/submit-form', async (req, res) => {
     res.status(200).json(result);
   } catch (error) {
     console.error('Error processing submission to Sheets:', error);
-    res.status(500).json({
+    res.status(error.statusCode || 500).json({
       success: false,
       message: 'Server error processing the application: ' + error.message,
     });
@@ -39,7 +39,7 @@ app.post('/api/submit-donation', async (req, res) => {
     res.status(200).json(result);
   } catch (error) {
     console.error('Error processing donation to Sheets:', error);
-    res.status(500).json({
+    res.status(error.statusCode || 500).json({
       success: false,
       message: 'Server error processing the donation: ' + error.message,
     });

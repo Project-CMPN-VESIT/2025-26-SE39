@@ -1,10 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, BookOpen, Puzzle, Activity, Apple, Recycle, Handshake,} from 'lucide-react';
+import { ArrowRight, BookOpen, Puzzle, Activity, Apple, Recycle, Handshake, Plus } from 'lucide-react';
 
 const ProgramsSection: React.FC = () => {
   const programs = [
+    {
+      id: 'free-ambulance-seva',
+      icon: <Plus className="h-6 w-6 text-red-600" />,
+      title: 'Free Ambulance Seva',
+      description: 'A new initiative to make emergency ambulance support available without financial delay for families in crisis.',
+      image: 'Ngo Images/Jeevandaan2.webp',
+      link: '/free-ambulance-seva',
+    },
     {
       id: 'Vidyadaan',
       icon: <BookOpen className="h-6 w-6 text-primary-500" />,
@@ -101,7 +109,7 @@ const ProgramsSection: React.FC = () => {
                 </div>
                 <p className="text-neutral-600 mb-4 flex-grow">{program.description}</p>
                 <Link
-                  to={`/programs#${program.id}`}
+                  to={program.link || `/programs#${program.id}`}
                   className="inline-flex items-center text-primary-600 font-medium hover:text-primary-700 group"
                 >
                   Learn More

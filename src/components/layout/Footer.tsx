@@ -54,6 +54,9 @@ const Footer: React.FC = () => {
               <li>
                 <Link to="/donate" className="text-neutral-300 hover:text-primary-400 transition-colors">Donate</Link>
               </li>
+              <li>
+                <Link to="/free-ambulance-seva" className="text-neutral-300 hover:text-primary-400 transition-colors">Free Ambulance Seva</Link>
+              </li>
             </ul>
           </div>
 
@@ -61,6 +64,9 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Our Programs</h3>
             <ul className="space-y-2">
+              <li>
+                <Link to="/free-ambulance-seva" className="text-neutral-300 hover:text-primary-400 transition-colors">Free Ambulance Seva</Link>
+              </li>
               <li>
                 <Link to="/programs#Vidyadaan" className="text-neutral-300 hover:text-primary-400 transition-colors">Vidyadaan</Link>
               </li>

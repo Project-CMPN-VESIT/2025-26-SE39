@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Heart, BookOpen, Activity, Users, Home, CheckCircle, Apple, Plus, Trash2 } from 'lucide-react';
 
+const UPI_TRANSACTION_ID_REGEX = /^\d{12}$/;
+
 const Donate = () => {
   const [donationAmount, setDonationAmount] = useState('');
   const [customAmount, setCustomAmount] = useState('');
@@ -19,6 +21,13 @@ const Donate = () => {
     transactionId: '',
   });
   const [emailError, setEmailError] = useState('');
+  const normalizedTransactionId = userDetails.transactionId.trim();
+  const hasTransactionIdInput = normalizedTransactionId.length > 0;
+  const isTransactionIdValid = UPI_TRANSACTION_ID_REGEX.test(normalizedTransactionId);
+  const transactionIdError =
+    hasTransactionIdInput && !isTransactionIdValid
+      ? 'Please enter a valid 12-digit UPI Transaction ID'
+      : '';
 
   const handleAmountChange = (amount) => {
     setDonationAmount(amount);
@@ -137,6 +146,10 @@ const Donate = () => {
       alert('Please provide the Transaction ID.');
       return;
     }
+    if (!UPI_TRANSACTION_ID_REGEX.test(normalizedTransactionId)) {
+      alert('Please enter a valid 12-digit UPI Transaction ID.');
+      return;
+    }
 
     const amount = donationAmount === 'custom' ? parseInt(customAmount) : parseInt(donationAmount);
     if (isNaN(amount) || amount <= 0) {
@@ -149,7 +162,7 @@ const Donate = () => {
       amount: amount,
       fund: fundOptions.find(option => option.id === fund)?.name || fund,
       phone: userDetails.phone,
-      transactionId: userDetails.transactionId,
+      transactionId: normalizedTransactionId,
       firstName: userDetails.firstName || 'Anonymous',
       lastName: userDetails.lastName || '',
       email: userDetails.email || 'N/A',
@@ -283,7 +296,7 @@ const Donate = () => {
                     </div>
                     <div className="flex justify-between mb-2">
                       <span className="text-neutral-600">Transaction ID:</span>
-                      <span className="font-semibold">{userDetails.transactionId}</span>
+                      <span className="font-semibold">{userDetails.transactionId.trim()}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-neutral-600">Fund:</span>
@@ -725,9 +738,14 @@ const Donate = () => {
                           value={userDetails.transactionId}
                           onChange={handleUserDetailsChange}
                           required
+                          inputMode="numeric"
+                          pattern="\d{12}"
                           className="w-full px-4 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors"
-                          placeholder="Enter Transaction ID"
+                          placeholder="Enter 12-digit UPI Transaction ID"
                         />
+                        {transactionIdError && (
+                          <p className="mt-2 text-left text-sm text-red-500">{transactionIdError}</p>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -736,7 +754,12 @@ const Donate = () => {
                     <button
                       type="button"
                       onClick={confirmDonation}
-                      className="btn btn-primary px-10 py-3"
+                      disabled={hasTransactionIdInput && !isTransactionIdValid}
+                      className={`btn px-10 py-3 ${
+                        hasTransactionIdInput && !isTransactionIdValid
+                          ? 'bg-primary-300 text-white cursor-not-allowed'
+                          : 'btn-primary'
+                      }`}
                     >
                       Confirm Donation
                     </button>

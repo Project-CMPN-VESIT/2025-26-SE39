@@ -1,10 +1,25 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { BookOpen, Activity, Users, Apple, Recycle, Gift, Puzzle, Building2 } from 'lucide-react';
+import { BookOpen, Activity, Users, Apple, Recycle, Gift, Puzzle, Building2, Plus } from 'lucide-react';
 
 const Programs: React.FC = () => {
   const programs = [
+    {
+      id: 'free-ambulance-seva',
+      icon: <Plus className="h-10 w-10 text-red-600" />,
+      title: 'Free Ambulance Seva',
+      description: 'Free Ambulance Seva is Aarna Foundation’s emergency support initiative to ensure that families can access urgent ambulance help without losing time to financial stress. The service is being built for moments when immediate transport can make all the difference, especially for people who cannot afford high private ambulance charges.',
+      activities: [
+        'Responding faster when families face a medical emergency',
+        'Reducing delays caused by urgent fundraising during a crisis',
+        'Supporting fuel, maintenance, and operational readiness through donations',
+        'Making emergency transport more accessible for people with limited means',
+      ],
+      image: 'Ngo Images/Jeevandaan2.webp',
+      link: '/free-ambulance-seva',
+      ctaLabel: 'Read the Story',
+    },
     {
       id: 'Vidyadaan',
       icon: <BookOpen className="h-10 w-10 text-primary-500" />,
@@ -192,8 +207,11 @@ const Programs: React.FC = () => {
                     ))}
                   </ul>
                   
-                  <Link to="/join-us" className="btn btn-primary">
-                    Get Involved
+                  <Link
+                    to={program.link || '/join-us'}
+                    className={program.link ? 'btn bg-red-600 text-white hover:bg-red-700' : 'btn btn-primary'}
+                  >
+                    {program.ctaLabel || 'Get Involved'}
                   </Link>
                 </div>
                 

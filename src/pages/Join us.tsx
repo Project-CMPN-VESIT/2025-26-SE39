@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { UserPlus, Calendar, MapPin, Phone, User, Home, Book, X } from 'lucide-react';
 import { indianColleges } from '../utils/indianColleges';
 
+const UPI_TRANSACTION_ID_REGEX = /^\d{12}$/;
+
 const JoinUs = () => {
   const [formType, setFormType] = useState('intern');
   const [formData, setFormData] = useState({
@@ -42,6 +44,17 @@ const JoinUs = () => {
     if (aStarts !== bStarts) return aStarts - bStarts;
     return aLower.localeCompare(bLower); // alphabetical fallback
   });
+
+  const normalizedTransactionId = formData.TransactionID.trim();
+  const hasTransactionIdInput = normalizedTransactionId.length > 0;
+  const isTransactionIdValid = UPI_TRANSACTION_ID_REGEX.test(normalizedTransactionId);
+  const transactionIdError =
+    errors.TransactionID ||
+    (hasTransactionIdInput && !isTransactionIdValid
+      ? 'Please enter a valid 12-digit UPI Transaction ID'
+      : '');
+  const isSubmitDisabled =
+    submissionStatus === 'loading' || (hasTransactionIdInput && !isTransactionIdValid);
 
   const fadeIn = {
     hidden: { opacity: 0, y: 20 },
@@ -96,7 +109,11 @@ const JoinUs = () => {
     } else if (!/^\d{12}$/.test(aadharClean)) {
       newErrors.aadharNumber = 'Aadhar number must be exactly 12 digits';
     }
-    if (!formData.TransactionID) newErrors.TransactionID = 'Transaction ID is required';
+    if (!formData.TransactionID) {
+      newErrors.TransactionID = 'Transaction ID is required';
+    } else if (!UPI_TRANSACTION_ID_REGEX.test(formData.TransactionID.trim())) {
+      newErrors.TransactionID = 'Please enter a valid 12-digit UPI Transaction ID';
+    }
 
     if (formType === 'intern') {
       if (!formData.collegeName) newErrors.collegeName = 'College name is required';
@@ -128,6 +145,7 @@ const JoinUs = () => {
         const payload = {
           formType: formType === 'intern' ? 'Internship' : 'Volunteer',
           ...formData,
+          TransactionID: normalizedTransactionId,
         };
 
         const API_URL = import.meta.env.VITE_API_URL || '';
@@ -588,11 +606,13 @@ const JoinUs = () => {
                   name="TransactionID"
                   value={formData.TransactionID}
                   onChange={handleChange}
+                  inputMode="numeric"
+                  pattern="\d{12}"
                   className="w-full p-3 border border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
-                  placeholder="Enter Transaction ID"
+                  placeholder="Enter 12-digit UPI Transaction ID"
                 />
-                {errors.TransactionID && (
-                  <p className="text-red-500 text-sm mt-1">{errors.TransactionID}</p>
+                {transactionIdError && (
+                  <p className="text-red-500 text-sm mt-1">{transactionIdError}</p>
                 )}
               </div>
 
@@ -605,9 +625,9 @@ const JoinUs = () => {
 
               <button
                 type="submit"
-                disabled={submissionStatus === 'loading'}
+                disabled={isSubmitDisabled}
                 className={`mt-8 w-full ${
-                  submissionStatus === 'loading' ? 'bg-primary-300 cursor-not-allowed' : 'bg-primary-500 hover:bg-primary-600'
+                  isSubmitDisabled ? 'bg-primary-300 cursor-not-allowed' : 'bg-primary-500 hover:bg-primary-600'
                 } text-white py-3 rounded-lg transition-colors flex items-center justify-center`}
               >
                 <UserPlus className="h-5 w-5 mr-2" />
