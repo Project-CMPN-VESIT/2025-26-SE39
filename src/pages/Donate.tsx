@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Heart, BookOpen, Activity, Users, Home, CheckCircle, Apple, Plus, Trash2 } from 'lucide-react';
 
-const UPI_TRANSACTION_ID_REGEX = /^\d{12}$/;
 
 const Donate = () => {
   const [donationAmount, setDonationAmount] = useState('');
@@ -19,14 +18,22 @@ const Donate = () => {
     phone: '',
     address: '',
     transactionId: '',
+    paymentMethod: 'UPI/IMPS',
   });
   const [emailError, setEmailError] = useState('');
   const normalizedTransactionId = userDetails.transactionId.trim();
   const hasTransactionIdInput = normalizedTransactionId.length > 0;
-  const isTransactionIdValid = UPI_TRANSACTION_ID_REGEX.test(normalizedTransactionId);
+  
+  const isUpiImps = userDetails.paymentMethod === 'UPI/IMPS';
+  const isTransactionIdValid = isUpiImps 
+    ? /^\d{12}$/.test(normalizedTransactionId)
+    : /^[a-zA-Z0-9]{16,22}$/.test(normalizedTransactionId);
+
   const transactionIdError =
     hasTransactionIdInput && !isTransactionIdValid
-      ? 'Please enter a valid 12-digit UPI Transaction ID'
+      ? isUpiImps 
+        ? 'Please enter a valid 12-digit UPI/IMPS Transaction ID' 
+        : 'Please enter a valid 16-to-22 character NEFT/RTGS Transaction ID'
       : '';
 
   const handleAmountChange = (amount) => {
@@ -146,8 +153,10 @@ const Donate = () => {
       alert('Please provide the Transaction ID.');
       return;
     }
-    if (!UPI_TRANSACTION_ID_REGEX.test(normalizedTransactionId)) {
-      alert('Please enter a valid 12-digit UPI Transaction ID.');
+    if (!isTransactionIdValid) {
+      alert(isUpiImps 
+        ? 'Please enter a valid 12-digit UPI/IMPS Transaction ID.' 
+        : 'Please enter a valid 16-to-22 character NEFT/RTGS Transaction ID.');
       return;
     }
 
@@ -163,6 +172,7 @@ const Donate = () => {
       fund: fundOptions.find(option => option.id === fund)?.name || fund,
       phone: userDetails.phone,
       transactionId: normalizedTransactionId,
+      paymentMethod: userDetails.paymentMethod,
       firstName: userDetails.firstName || 'Anonymous',
       lastName: userDetails.lastName || '',
       email: userDetails.email || 'N/A',
@@ -181,7 +191,7 @@ const Donate = () => {
     setDonationType('one-time');
     setFund('general');
     setInKindItems([{ itemName: '', quantity: '', description: '' }]);
-    setUserDetails({ firstName: '', lastName: '', email: '', phone: '', address: '', transactionId: '' });
+    setUserDetails({ firstName: '', lastName: '', email: '', phone: '', address: '', transactionId: '', paymentMethod: 'UPI/IMPS' });
     setIsComplete(false);
     setEmailError('');
   };
@@ -293,6 +303,10 @@ const Donate = () => {
                     <div className="flex justify-between mb-2">
                       <span className="text-neutral-600">Donation Type:</span>
                       <span className="font-semibold capitalize">Monetary</span>
+                    </div>
+                    <div className="flex justify-between mb-2">
+                      <span className="text-neutral-600">Payment Method:</span>
+                      <span className="font-semibold">{userDetails.paymentMethod}</span>
                     </div>
                     <div className="flex justify-between mb-2">
                       <span className="text-neutral-600">Transaction ID:</span>
@@ -729,6 +743,19 @@ const Donate = () => {
                         className="w-full max-w-md mx-auto h-auto object-contain rounded-lg shadow-md mb-4"
                       />
                       <div className="max-w-md mx-auto">
+                        <label htmlFor="paymentMethod" className="block text-sm font-medium text-neutral-700 mb-1 mt-4">
+                          Payment Method *
+                        </label>
+                        <select
+                          id="paymentMethod"
+                          value={userDetails.paymentMethod}
+                          onChange={handleUserDetailsChange}
+                          className="w-full px-4 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors mb-4"
+                        >
+                          <option value="UPI/IMPS">UPI / IMPS</option>
+                          <option value="NEFT/RTGS">NEFT / RTGS</option>
+                        </select>
+
                         <label htmlFor="transactionId" className="block text-sm font-medium text-neutral-700 mb-1">
                           Transaction ID *
                         </label>
@@ -738,10 +765,10 @@ const Donate = () => {
                           value={userDetails.transactionId}
                           onChange={handleUserDetailsChange}
                           required
-                          inputMode="numeric"
-                          pattern="\d{12}"
+                          inputMode={userDetails.paymentMethod === 'UPI/IMPS' ? "numeric" : "text"}
+                          pattern={userDetails.paymentMethod === 'UPI/IMPS' ? "\\d{12}" : "[a-zA-Z0-9]{16,22}"}
                           className="w-full px-4 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-colors"
-                          placeholder="Enter 12-digit UPI Transaction ID"
+                          placeholder={userDetails.paymentMethod === 'UPI/IMPS' ? "Enter 12-digit UPI/IMPS ID" : "Enter 16-22 character NEFT/RTGS ID"}
                         />
                         {transactionIdError && (
                           <p className="mt-2 text-left text-sm text-red-500">{transactionIdError}</p>

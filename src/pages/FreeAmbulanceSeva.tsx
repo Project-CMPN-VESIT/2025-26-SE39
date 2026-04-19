@@ -62,15 +62,7 @@ const FreeAmbulanceSeva: React.FC = () => {
 
         <div className="container-custom relative z-10">
           <div className="max-w-3xl">
-            <motion.div
-              className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white/90 mb-6"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <Plus className="mr-2 h-4 w-4 text-red-300" />
-              Emergency care initiative
-            </motion.div>
+
 
             <motion.h1
               className="text-white mb-6"
@@ -125,9 +117,7 @@ const FreeAmbulanceSeva: React.FC = () => {
           >
             <div className="rounded-3xl border border-red-100 bg-gradient-to-br from-red-50 to-white p-8 md:p-12 shadow-sm">
               <div className="flex items-center mb-6">
-                <div className="mr-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-600">
-                  <Plus className="h-7 w-7 text-white" />
-                </div>
+
                 <div>
                   <h2 className="mb-1 text-neutral-900">Why We Are Starting It</h2>
                   <p className="text-neutral-600">
