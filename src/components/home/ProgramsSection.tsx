@@ -1,13 +1,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, BookOpen, Puzzle, Activity, Apple, Recycle, Handshake, Plus } from 'lucide-react';
+import { ArrowRight, BookOpen, Puzzle, Activity, Apple, Recycle, Handshake } from 'lucide-react';
 
 const ProgramsSection: React.FC = () => {
   const programs = [
     {
       id: 'free-ambulance-seva',
-      icon: <Plus className="h-6 w-6 text-red-600" />,
+      icon: (
+        <img
+          src="/Ngo Images/Free Ambulance Icon.svg"
+          alt="Ambulance icon"
+          className="h-7 w-9 object-contain"
+        />
+      ),
       title: 'Free Ambulance Seva',
       description: 'A new initiative to make emergency ambulance support available without financial delay for families in crisis.',
       image: 'Ngo Images/Jeevandaan2.webp',

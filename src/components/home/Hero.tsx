@@ -55,9 +55,9 @@ const Hero: React.FC = () => {
             >
               Free Ambulance Seva
               <img
-                src="/Ngo Images/Free Ambulance Red Cross.svg"
-                alt="Red Cross"
-                className="ml-2 h-6 w-6 object-contain"
+                src="/Ngo Images/Free Ambulance Icon.svg"
+                alt="Ambulance icon"
+                className="ml-2 h-7 w-9 object-contain"
               />
             </Link>
           </motion.div>

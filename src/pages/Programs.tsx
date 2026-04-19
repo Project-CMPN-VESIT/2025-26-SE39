@@ -1,13 +1,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { BookOpen, Activity, Users, Apple, Recycle, Gift, Puzzle, Building2, Plus } from 'lucide-react';
+import { BookOpen, Activity, Users, Apple, Recycle, Gift, Puzzle, Building2 } from 'lucide-react';
 
 const Programs: React.FC = () => {
   const programs = [
     {
       id: 'free-ambulance-seva',
-      icon: <Plus className="h-10 w-10 text-red-600" />,
+      icon: (
+        <img
+          src="/Ngo Images/Free Ambulance Icon.svg"
+          alt="Ambulance icon"
+          className="h-10 w-12 object-contain"
+        />
+      ),
       title: 'Free Ambulance Seva',
       description: 'Free Ambulance Seva is Aarna Foundation’s emergency support initiative to ensure that families can access urgent ambulance help without losing time to financial stress. The service is being built for moments when immediate transport can make all the difference, especially for people who cannot afford high private ambulance charges.',
       activities: [
