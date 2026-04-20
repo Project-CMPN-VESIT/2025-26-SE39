@@ -8,7 +8,7 @@ const storyParagraphs = [
   'At Aarna Foundation, we receive calls during these hours, voices filled with panic. A loved one needs urgent help. They ask for an ambulance. But instead of immediate support, they are asked to pay a huge amount.',
   'In those moments, families are not just fighting for someones life-they are struggling to arrange money. They request time. They make calls. And with every passing minute, the situation becomes more critical.',
   'One such night stayed with us.',
-  'A family called in tears. They needed an ambulance urgently, but they could not afford it. They kept saying, "Please wait...we are arranging money." and all we could think was what if help first, without this delay',
+  'A family called in tears. They needed an ambulance urgently, but they could not afford it. They kept saying, "Please wait...we are arranging money," and all we could think was what if help came first, without this delay.',
   'That question led to this mission.',
   'We realized that for many people, ambulances are simply not affordable when they are needed the most.',
   'And in an emergency, no one should have to think about money.',
@@ -16,14 +16,13 @@ const storyParagraphs = [
   'Why Your Support Matters',
   'Running an ambulance service requires constant readiness which includes fuel, maintenance, and a dedicated team available 24/7. Your contribution helps keep this service alive for those who need it the most.',
   'Even a small donation can help save a life.',
-  'What your Support Makes Possible',
-  'Fast response saves lives',
-  'Every minute matters in an emergency.This seva removes delays caused by last-minute fundraising.',
-  'Relief for families',
-  'In critical moments, families deserve immediate help, not negotiations about cost.',
-  'Dignity in crisis',
+  'What your Support Makes Possible:',
+  'Fast response saves lives :Every minute matters in an emergency.This seva removes delays caused by last-minute fundraising.',
 
-  'This is more than transportation. It is about ensuring every call for help is met with care and action.',
+  'Relief for families:In critical moments, families deserve immediate help, not negotiations about cost.',
+
+  'Dignity in crisis:This is more than transportation. It is about ensuring every call for help is met with care and action.',
+
   'Join Us',
   'Lets make sure no call for help goes unanswered.',
 ];
@@ -128,7 +127,7 @@ const FreeAmbulanceSeva: React.FC = () => {
               <div className="flex items-center mb-6">
 
                 <div>
-                  <h2 className="mb-1 text-neutral-900">Why We Are Starting It</h2>
+                  <h2 className="mb-1 text-neutral-900">Why We Are Starting This</h2>
                   <p className="text-neutral-600">
                     A story from the calls we receive when urgency and affordability collide.
                   </p>
