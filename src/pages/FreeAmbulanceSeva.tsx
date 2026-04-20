@@ -4,19 +4,28 @@ import { motion } from 'framer-motion';
 import { Plus, Clock3, Phone, Heart } from 'lucide-react';
 
 const storyParagraphs = [
-  'Late at night, when everything is quiet, emergencies feel even more scary.',
-  'At Aarna Foundation, we often receive calls during these hours. People are panicking, their loved ones need urgent help, and they ask for an ambulance. But instead of immediate support, they are asked to pay a very high amount.',
-  'In those moments, families are not just worried about health, they are worried about money. They keep requesting, trying to arrange funds, while time keeps passing.',
-  'We remember one such night clearly.',
-  'A family called us in tears. They needed an ambulance urgently, but the cost was too much for them. They kept saying, "Please wait, we are arranging money..." and all we could think was what if help came without this delay?',
-  'That thought stayed with us.',
-  'We realized that ambulances are not affordable for many people, especially when they need them the most.',
-  'No one should have to think about money in an emergency.',
-  'That is why Aarna Foundation is starting a Free Ambulance Service so that help reaches people on time, without stress and without financial burden.',
-  'But to keep this service running, we need your support.',
-  'Ambulances require fuel, maintenance, and a team ready at all hours. Your contribution will help us provide this service to those who cannot afford it.',
+  'Late at night, when everything is quiet, emergencies feel even more frightening.',
+  'At Aarna Foundation, we receive calls during these hours, voices filled with panic. A loved one needs urgent help. They ask for an ambulance. But instead of immediate support, they are asked to pay a huge amount.',
+  'In those moments, families are not just fighting for someones life-they are struggling to arrange money. They request time. They make calls. And with every passing minute, the situation becomes more critical.',
+  'One such night stayed with us.',
+  'A family called in tears. They needed an ambulance urgently, but they could not afford it. They kept saying, "Please wait...we are arranging money." and all we could think was what if help first, without this delay',
+  'That question led to this mission.',
+  'We realized that for many people, ambulances are simply not affordable when they are needed the most.',
+  'And in an emergency, no one should have to think about money.',
+  'Our Mission: Aarna Foundation is starting a Free Ambulance Service so that help reaches people on time, without stress, without delay and without financial burden.',
+  'Why Your Support Matters',
+  'Running an ambulance service requires constant readiness which includes fuel, maintenance, and a dedicated team available 24/7. Your contribution helps keep this service alive for those who need it the most.',
   'Even a small donation can help save a life.',
-  "Let's make sure no call for help goes unanswered.",
+  'What your Support Makes Possible',
+  'Fast response saves lives',
+  'Every minute matters in an emergency.This seva removes delays caused by last-minute fundraising.',
+  'Relief for families',
+  'In critical moments, families deserve immediate help, not negotiations about cost.',
+  'Dignity in crisis',
+
+  'This is more than transportation. It is about ensuring every call for help is met with care and action.',
+  'Join Us',
+  'Lets make sure no call for help goes unanswered.',
 ];
 
 const supportPoints = [
