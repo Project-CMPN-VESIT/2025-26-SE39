@@ -17,9 +17,9 @@ const storyParagraphs = [
   'Running an ambulance service requires constant readiness which includes fuel, maintenance, and a dedicated team available 24/7. Your contribution helps keep this service alive for those who need it the most.',
   'Even a small donation can help save a life.',
   'What your Support Makes Possible:',
-  'Fast response saves lives :Every minute matters in an emergency.This seva removes delays caused by last-minute fundraising.',
+  'Fast response saves lives: Every minute matters in an emergency.This seva removes delays caused by last-minute fundraising.',
 
-  'Relief for families:In critical moments, families deserve immediate help, not negotiations about cost.',
+  'Relief for families: In critical moments, families deserve immediate help, not negotiations about cost.',
 
   'Dignity in crisis:This is more than transportation. It is about ensuring every call for help is met with care and action.',
 
